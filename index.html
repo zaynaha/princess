@@ -158,6 +158,27 @@
     .cell.b-left { border-left: 2.5px solid var(--ink); }
     .cell.b-right { border-right: 2.5px solid var(--ink); }
 
+    /* Subtle hand-drawn crayon texture overlays so all 12 colors stay distinct */
+    .tex-dots {
+      background-image: radial-gradient(rgba(30, 27, 24, 0.14) 1.3px, transparent 1.3px);
+      background-size: 7px 7px;
+    }
+    .tex-diag {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(30, 27, 24, 0.08),
+        rgba(30, 27, 24, 0.08) 2px,
+        transparent 2px,
+        transparent 7px
+      );
+    }
+    .tex-cross {
+      background-image:
+        linear-gradient(rgba(30, 27, 24, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30, 27, 24, 0.07) 1px, transparent 1px);
+      background-size: 8px 8px;
+    }
+
     /* Bouncy Tiara Pop-In Animation */
     @keyframes tiaraBoing {
       0% { transform: scale(0.1) rotate(-25deg); opacity: 0; }
@@ -280,7 +301,7 @@
     <header class="sketch-box p-4 sm:p-5 relative">
       <!-- Top-Right Cheeky Legal Sticker -->
       <div class="sticker-badge absolute -top-3.5 -right-2 sm:-right-4 px-2.5 py-1 text-[11px] sm:text-xs font-cartoon font-bold text-stone-900 leading-tight text-center z-10">
-        100% ORIGINAL™<br><span class="text-[9px] font-normal">(NOT LINKEDIN)</span>
+        100% ORIGINAL™<br><span class="text-[9px] font-normal">(DO NOT SUE US)</span>
       </div>
 
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -314,42 +335,56 @@
           </p>
         </div>
 
-        <!-- Sound & Progress Pill -->
-        <div class="flex items-center gap-2 self-start sm:self-center mt-1 sm:mt-0">
-          <div class="flex items-center gap-1.5 bg-amber-100 px-2.5 py-1 rounded-xl border-2 border-stone-900 text-sm font-bold" title="Total boards solved & current streak">
-            <span>🏆</span>
-            <span id="solvedDisplay" class="font-cartoon">0</span>
+        <!-- Solved Streak & Sound Toggle -->
+        <div class="flex items-center gap-2 self-start sm:self-center">
+          <div class="px-2.5 py-1 rounded-xl bg-amber-100 border-2 border-stone-900 text-xs sm:text-sm font-bold flex items-center gap-1.5">
+            <span>🏆 <span id="solvedDisplay">0</span></span>
             <span class="text-stone-400">|</span>
-            <span>🔥</span>
-            <span id="streakDisplay" class="font-cartoon">0</span>
+            <span>🔥 <span id="streakDisplay">0</span></span>
           </div>
-
-          <button id="soundToggleBtn" class="sketch-btn bg-sky-100 hover:bg-sky-200 px-3 py-1.5 text-sm font-bold flex items-center gap-1.5" title="Toggle cute sound effects">
+          <button id="soundToggleBtn" class="sketch-btn bg-sky-200 hover:bg-sky-300 px-2.5 py-1 text-sm font-bold" title="Toggle Sound Effects">
             <span id="soundIcon">🔊</span>
-            <span id="soundLabel">SFX</span>
           </button>
         </div>
       </div>
     </header>
 
-    <!-- BOARD SIZE TABS (6x6 UP TO 12x12) & AUTO-X TOGGLE -->
-    <section class="sketch-box-sm px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-      <!-- Size Selector Tabs -->
-      <div class="flex flex-wrap items-center gap-1.5" id="sizeTabs">
-        <button data-size="6" class="size-tab sketch-btn px-2.5 py-1 text-xs sm:text-sm font-cartoon font-bold bg-stone-100">6×6</button>
-        <button data-size="7" class="size-tab sketch-btn px-2.5 py-1 text-xs sm:text-sm font-cartoon font-bold bg-pink-300">7×7</button>
-        <button data-size="8" class="size-tab sketch-btn px-2.5 py-1 text-xs sm:text-sm font-cartoon font-bold bg-stone-100">8×8</button>
-        <button data-size="9" class="size-tab sketch-btn px-2.5 py-1 text-xs sm:text-sm font-cartoon font-bold bg-stone-100">9×9</button>
-        <button data-size="10" class="size-tab sketch-btn px-2.5 py-1 text-xs sm:text-sm font-cartoon font-bold bg-stone-100">10×10</button>
-        <button data-size="11" class="size-tab sketch-btn px-2.5 py-1 text-xs sm:text-sm font-cartoon font-bold bg-stone-100">11×11</button>
-        <button data-size="12" class="size-tab sketch-btn px-2.5 py-1 text-xs sm:text-sm font-cartoon font-bold bg-stone-100">12×12</button>
+    <!-- BOARD SIZE TABS (6x6 UP TO 12x12), DIFFICULTY TOGGLE & AUTO-X -->
+    <section class="sketch-box-sm px-3.5 py-2.5 flex flex-col gap-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <!-- Size Selector Tabs -->
+        <div class="flex flex-wrap items-center gap-1.5" id="sizeTabs">
+          <button data-size="6" class="size-tab sketch-btn px-2.5 py-1 text-xs sm:text-sm font-cartoon font-bold bg-stone-100">6×6</button>
+          <button data-size="7" class="size-tab sketch-btn px-2.5 py-1 text-xs sm:text-sm font-cartoon font-bold bg-pink-300">7×7</button>
+          <button data-size="8" class="size-tab sketch-btn px-2.5 py-1 text-xs sm:text-sm font-cartoon font-bold bg-stone-100">8×8</button>
+          <button data-size="9" class="size-tab sketch-btn px-2.5 py-1 text-xs sm:text-sm font-cartoon font-bold bg-stone-100">9×9</button>
+          <button data-size="10" class="size-tab sketch-btn px-2.5 py-1 text-xs sm:text-sm font-cartoon font-bold bg-stone-100">10×10</button>
+          <button data-size="11" class="size-tab sketch-btn px-2.5 py-1 text-xs sm:text-sm font-cartoon font-bold bg-stone-100">11×11</button>
+          <button data-size="12" class="size-tab sketch-btn px-2.5 py-1 text-xs sm:text-sm font-cartoon font-bold bg-stone-100">12×12</button>
+        </div>
+
+        <!-- Two-Mode Difficulty Toggle: Easy vs Hard Only -->
+        <div class="flex items-center gap-1 bg-stone-100 p-1 rounded-2xl border-2 border-stone-900" id="difficultyToggle">
+          <button data-diff="easy" class="diff-btn sketch-btn px-3 py-0.5 text-xs sm:text-sm font-cartoon font-bold bg-emerald-300 text-stone-950">
+            🌸 Easy
+          </button>
+          <button data-diff="hard" class="diff-btn sketch-btn px-3 py-0.5 text-xs sm:text-sm font-cartoon font-bold bg-white text-stone-700">
+            🔥 Hard
+          </button>
+        </div>
       </div>
 
-      <!-- Auto-X Pencil Helper -->
-      <label class="flex items-center gap-2 cursor-pointer text-sm sm:text-base font-bold text-stone-800 shrink-0" title="Automatically pencil faint X marks on squares ruled out by placed Princesses">
-        <input type="checkbox" id="autoXCheckbox" class="doodle-check" checked />
-        <span>Auto-Pencil ×</span>
-      </label>
+      <!-- Bottom Strip: Mode Description + Auto-X Pencil Helper -->
+      <div class="flex items-center justify-between gap-2 pt-1.5 border-t-2 border-dashed border-stone-200">
+        <span id="diffBlurb" class="text-xs sm:text-sm text-stone-600 font-bold">
+          🌸 Easy Mode: Clean singles, line locks & basic proximity tricks.
+        </span>
+
+        <label class="flex items-center gap-2 cursor-pointer text-sm sm:text-base font-bold text-stone-800 shrink-0" title="Automatically pencil faint X marks on squares ruled out by placed Princesses">
+          <input type="checkbox" id="autoXCheckbox" class="doodle-check" checked />
+          <span>Auto-Pencil ×</span>
+        </label>
+      </div>
     </section>
 
     <!-- MAIN NOTEBOOK PUZZLE BOARD -->
@@ -364,8 +399,8 @@
         </div>
 
         <div class="flex items-center gap-2">
-          <span class="text-xs font-cartoon bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded-lg border-2 border-emerald-800" title="Verified by our human-logic deducer">
-            ✓ 100% Pure Logic
+          <span id="logicBadge" class="text-xs font-cartoon bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded-lg border-2 border-emerald-800" title="Verified by our 8-rule pure-logic deducer">
+            ✓ 8-Rule Pure Logic
           </span>
           <div id="conflictWarning" class="hidden text-xs sm:text-sm font-cartoon font-bold text-red-600 bg-red-100 px-2.5 py-0.5 rounded-lg border-2 border-red-600 animate-bounce">
             💥 Touching!
@@ -377,11 +412,11 @@
       <div class="w-full max-w-[540px] px-1 pb-1 relative">
         <div id="puzzleGrid" class="puzzle-grid"></div>
 
-        <!-- Generating Overlay for Large 11x11 / 12x12 Boards -->
+        <!-- Generating Overlay for Large / Hard Boards -->
         <div id="generatingOverlay" class="hidden absolute inset-1 rounded-lg bg-white/90 backdrop-blur-xs flex flex-col items-center justify-center gap-2 z-20 border-2 border-dashed border-stone-400">
           <div class="text-3xl animate-bounce">👑</div>
-          <div class="font-cartoon font-bold text-lg text-stone-900">Crafting Pure-Logic Kingdom...</div>
-          <div class="text-sm text-stone-600">Verifying zero-guesswork deduction path!</div>
+          <div id="genOverlayTitle" class="font-cartoon font-bold text-lg text-stone-900">Sculpting Twisty Kingdom...</div>
+          <div id="genOverlaySub" class="text-sm text-stone-600">Verifying zero-guesswork logic path!</div>
         </div>
       </div>
 
@@ -469,115 +504,107 @@
   <script>
     (() => {
       // =====================================================================
-      // 1. CUTE CARTOON WEB AUDIO SOUND EFFECTS
+      // 1. CARTOON WEB AUDIO SOUND EFFECTS (Zero External Audio Files)
       // =====================================================================
-      class CartoonSoundFX {
+      class DoodleSFX {
         constructor() {
           this.ctx = null;
           this.enabled = true;
         }
-
-        ensureCtx() {
-          if (!this.enabled) return false;
+        init() {
           if (!this.ctx) {
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
             this.ctx = new AudioCtx();
           }
-          if (this.ctx.state === 'suspended') {
-            this.ctx.resume();
-          }
-          return true;
+          if (this.ctx.state === 'suspended') this.ctx.resume();
         }
-
         playScratchX() {
-          if (!this.ensureCtx()) return;
-          const now = this.ctx.currentTime;
+          if (!this.enabled) return;
+          this.init();
+          const t = this.ctx.currentTime;
           const osc = this.ctx.createOscillator();
           const gain = this.ctx.createGain();
           osc.type = 'triangle';
-          osc.frequency.setValueAtTime(320, now);
-          osc.frequency.exponentialRampToValueAtTime(180, now + 0.06);
-          gain.gain.setValueAtTime(0.08, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+          osc.frequency.setValueAtTime(340, t);
+          osc.frequency.exponentialRampToValueAtTime(520, t + 0.05);
+          gain.gain.setValueAtTime(0.07, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.055);
           osc.connect(gain);
           gain.connect(this.ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.07);
+          osc.start(t);
+          osc.stop(t + 0.06);
         }
-
         playTiaraPop() {
-          if (!this.ensureCtx()) return;
-          const now = this.ctx.currentTime;
+          if (!this.enabled) return;
+          this.init();
+          const t = this.ctx.currentTime;
           const osc = this.ctx.createOscillator();
           const gain = this.ctx.createGain();
           osc.type = 'sine';
-          osc.frequency.setValueAtTime(420, now);
-          osc.frequency.exponentialRampToValueAtTime(860, now + 0.12);
-          gain.gain.setValueAtTime(0.14, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.frequency.setValueAtTime(460, t);
+          osc.frequency.exponentialRampToValueAtTime(920, t + 0.11);
+          gain.gain.setValueAtTime(0.12, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
           osc.connect(gain);
           gain.connect(this.ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.15);
+          osc.start(t);
+          osc.stop(t + 0.13);
         }
-
         playErase() {
-          if (!this.ensureCtx()) return;
-          const now = this.ctx.currentTime;
+          if (!this.enabled) return;
+          this.init();
+          const t = this.ctx.currentTime;
           const osc = this.ctx.createOscillator();
           const gain = this.ctx.createGain();
           osc.type = 'sine';
-          osc.frequency.setValueAtTime(360, now);
-          osc.frequency.exponentialRampToValueAtTime(210, now + 0.08);
-          gain.gain.setValueAtTime(0.07, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+          osc.frequency.setValueAtTime(360, t);
+          osc.frequency.exponentialRampToValueAtTime(180, t + 0.07);
+          gain.gain.setValueAtTime(0.07, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.075);
           osc.connect(gain);
           gain.connect(this.ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.09);
+          osc.start(t);
+          osc.stop(t + 0.08);
         }
-
         playConflictBoing() {
-          if (!this.ensureCtx()) return;
-          const now = this.ctx.currentTime;
+          if (!this.enabled) return;
+          this.init();
+          const t = this.ctx.currentTime;
           const osc = this.ctx.createOscillator();
           const gain = this.ctx.createGain();
           osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(190, now);
-          osc.frequency.linearRampToValueAtTime(135, now + 0.18);
-          gain.gain.setValueAtTime(0.08, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+          osc.frequency.setValueAtTime(175, t);
+          osc.frequency.exponentialRampToValueAtTime(85, t + 0.18);
+          gain.gain.setValueAtTime(0.1, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.19);
           osc.connect(gain);
           gain.connect(this.ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.21);
+          osc.start(t);
+          osc.stop(t + 0.2);
         }
-
         playRoyalFanfare() {
-          if (!this.ensureCtx()) return;
-          const now = this.ctx.currentTime;
-          const notes = [523.25, 659.25, 783.99, 1046.50];
-          notes.forEach((freq, i) => {
+          if (!this.enabled) return;
+          this.init();
+          const t = this.ctx.currentTime;
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
             const osc = this.ctx.createOscillator();
             const gain = this.ctx.createGain();
             osc.type = 'triangle';
-            const t = now + i * 0.08;
-            osc.frequency.setValueAtTime(freq, t);
-            gain.gain.setValueAtTime(0.001, t);
-            gain.gain.linearRampToValueAtTime(0.14, t + 0.02);
-            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+            osc.frequency.setValueAtTime(freq, t + i * 0.08);
+            gain.gain.setValueAtTime(0.11, t + i * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + i * 0.08 + 0.34);
             osc.connect(gain);
             gain.connect(this.ctx.destination);
-            osc.start(t);
-            osc.stop(t + 0.48);
+            osc.start(t + i * 0.08);
+            osc.stop(t + i * 0.08 + 0.35);
           });
         }
       }
 
-      const sfx = new CartoonSoundFX();
+      const sfx = new DoodleSFX();
 
       // =====================================================================
-      // 2. 12 DISTINCT PASTEL CRAYON COLORS & HAND-DRAWN SVGS
+      // 2. 12 DISTINCT PASTEL CRAYON COLORS, TEXTURES & HAND-DRAWN SVGS
       // =====================================================================
       const CRAYON_COLORS = [
         '#ffadad', // 0 Strawberry Milk
@@ -592,6 +619,13 @@
         '#fde4cf', // 9 Warm Vanilla
         '#f1c0e8', // 10 Orchid Blush
         '#cfbaf0'  // 11 Lilac Mist
+      ];
+
+      // Subtle crayon texture classes so regions 8-11 never look like 0-7 on 12x12
+      const CRAYON_TEXTURES = [
+        '', '', '', '',
+        '', '', '', '',
+        'tex-dots', 'tex-diag', 'tex-cross', 'tex-dots'
       ];
 
       const COLOR_NAMES = [
@@ -627,15 +661,21 @@
       }
 
       // =====================================================================
-      // 3. HUMAN-STYLE PURE-LOGIC DEDUCTIVE SOLVER (ZERO GUESSWORK ENGINE)
+      // 3. HUMAN-STYLE 8-RULE PURE-LOGIC DEDUCTIVE SOLVER (ZERO GUESSWORK)
       // =====================================================================
-      // Evaluates a board state using deterministic human deduction rules:
-      //   Rule 1: Naked Single in a Row, Column, or Crayon Region -> Place Queen
-      //   Rule 2: Locked Candidates (Pointing / Claiming) between Region & Row/Col
-      //   Rule 3: Proximity Elimination (if all candidates in a unit attack cell X, eliminate X)
-      //   Rule 4: Naked/Hidden Pairs & Triples across Rows, Columns, and Regions
-      function findNextLogicalStep(n, reg, placedQueens, eliminatedSet) {
-        // Build active candidate grid: state[r][c] = 'Q' | 'X' | '.'
+      // Rule Tiers:
+      //   Tier 1 (Easy):
+      //     1) Naked Singles ("Last Spot Left")
+      //     2) Pointing / Claiming ("Trapped in One Line")
+      //     3) Proximity Elimination ("Too Close to Every Option")
+      //   Tier 2 (Hard):
+      //     4) Hidden Subsets ("Shared Territory" Pairs/Triples)
+      //     5) Naked Subsets ("Exclusive Club" Pairs/Triples)
+      //     6) 2x2 Block Rule ("No Room for Two")
+      //     7) Color-Count Pigeonhole ("Counting Colors Across Lines")
+      //     8) 1-Step Forcing Chain ("What-If Contradiction")
+
+      function buildBoardSnapshot(n, reg, placedQueens, eliminatedSet) {
         const state = Array.from({ length: n }, () => Array(n).fill('.'));
         for (const key of eliminatedSet) {
           const [r, c] = key.split(',').map(Number);
@@ -659,7 +699,6 @@
           }
         }
 
-        // Helper: collect open cells '.' for rows, cols, regions
         const rowOpen = Array.from({ length: n }, () => []);
         const colOpen = Array.from({ length: n }, () => []);
         const regOpen = Array.from({ length: n }, () => []);
@@ -681,24 +720,33 @@
           }
         }
 
-        // Check for contradiction (an unsolved unit with 0 open cells)
         for (let i = 0; i < n; i++) {
           if (!rowHasQ[i] && rowOpen[i].length === 0) return { contradiction: true };
           if (!colHasQ[i] && colOpen[i].length === 0) return { contradiction: true };
           if (!regHasQ[i] && regOpen[i].length === 0) return { contradiction: true };
         }
 
+        return { state, rowOpen, colOpen, regOpen, rowHasQ, colHasQ, regHasQ };
+      }
+
+      function findNextLogicalStep(n, reg, placedQueens, eliminatedSet, maxTier = 2) {
+        const snap = buildBoardSnapshot(n, reg, placedQueens, eliminatedSet);
+        if (snap.contradiction) return { contradiction: true };
+        const { state, rowOpen, colOpen, regOpen, rowHasQ, colHasQ, regHasQ } = snap;
+
         // -----------------------------------------------------------------
-        // RULE 1: NAKED SINGLES (Only 1 open square left in Region / Row / Col)
+        // RULE 1: NAKED SINGLES ("Last Spot Left") [Tier 1]
         // -----------------------------------------------------------------
         for (let id = 0; id < n; id++) {
           if (!regHasQ[id] && regOpen[id].length === 1) {
             const [r, c] = regOpen[id][0];
             return {
+              tier: 1,
+              ruleName: 'Naked Single',
               type: 'PLACE_QUEEN',
               target: [r, c],
               sourceCells: [[r, c]],
-              reason: `The <strong>${COLOR_NAMES[id]}</strong> region only has <strong>1 open square</strong> left — a Princess must go at <strong>Row ${r + 1}, Col ${c + 1}</strong>!`
+              reason: `<strong>[Last Spot Left]</strong> The <strong>${COLOR_NAMES[id]}</strong> region only has <strong>1 open square</strong> left — crown <strong>Row ${r + 1}, Col ${c + 1}</strong>!`
             };
           }
         }
@@ -706,10 +754,12 @@
           if (!rowHasQ[r] && rowOpen[r].length === 1) {
             const [qr, qc] = rowOpen[r][0];
             return {
+              tier: 1,
+              ruleName: 'Naked Single',
               type: 'PLACE_QUEEN',
               target: [qr, qc],
               sourceCells: [[qr, qc]],
-              reason: `<strong>Row ${r + 1}</strong> only has <strong>1 open square</strong> left — a Princess must go at <strong>Row ${qr + 1}, Col ${qc + 1}</strong>!`
+              reason: `<strong>[Last Spot Left]</strong> <strong>Row ${r + 1}</strong> only has <strong>1 open square</strong> left — crown <strong>Row ${qr + 1}, Col ${qc + 1}</strong>!`
             };
           }
         }
@@ -717,18 +767,18 @@
           if (!colHasQ[c] && colOpen[c].length === 1) {
             const [qr, qc] = colOpen[c][0];
             return {
+              tier: 1,
+              ruleName: 'Naked Single',
               type: 'PLACE_QUEEN',
               target: [qr, qc],
               sourceCells: [[qr, qc]],
-              reason: `<strong>Column ${c + 1}</strong> only has <strong>1 open square</strong> left — a Princess must go at <strong>Row ${qr + 1}, Col ${qc + 1}</strong>!`
+              reason: `<strong>[Last Spot Left]</strong> <strong>Column ${c + 1}</strong> only has <strong>1 open square</strong> left — crown <strong>Row ${qr + 1}, Col ${qc + 1}</strong>!`
             };
           }
         }
 
         // -----------------------------------------------------------------
-        // RULE 2A: POINTING REGION -> ROW / COLUMN
-        // If all open squares of a Crayon Region sit in a single Row (or Col),
-        // cross out all other open squares in that Row (or Col).
+        // RULE 2: POINTING & CLAIMING ("Trapped in One Line") [Tier 1]
         // -----------------------------------------------------------------
         for (let id = 0; id < n; id++) {
           if (regHasQ[id] || regOpen[id].length < 2) continue;
@@ -740,10 +790,12 @@
             const toElim = rowOpen[firstR].filter(([r, c]) => reg[r][c] !== id);
             if (toElim.length > 0) {
               return {
+                tier: 1,
+                ruleName: 'Pointing Line',
                 type: 'ELIMINATE',
                 targets: toElim,
                 sourceCells: cells,
-                reason: `Every open square in the <strong>${COLOR_NAMES[id]}</strong> region is in <strong>Row ${firstR + 1}</strong> — so no other square in Row ${firstR + 1} can hold a Princess!`
+                reason: `<strong>[Trapped in One Line]</strong> All open squares of <strong>${COLOR_NAMES[id]}</strong> sit in <strong>Row ${firstR + 1}</strong> — cross out all other squares in Row ${firstR + 1}!`
               };
             }
           }
@@ -752,20 +804,17 @@
             const toElim = colOpen[firstC].filter(([r, c]) => reg[r][c] !== id);
             if (toElim.length > 0) {
               return {
+                tier: 1,
+                ruleName: 'Pointing Line',
                 type: 'ELIMINATE',
                 targets: toElim,
                 sourceCells: cells,
-                reason: `Every open square in the <strong>${COLOR_NAMES[id]}</strong> region is in <strong>Column ${firstC + 1}</strong> — so no other square in Column ${firstC + 1} can hold a Princess!`
+                reason: `<strong>[Trapped in One Line]</strong> All open squares of <strong>${COLOR_NAMES[id]}</strong> sit in <strong>Column ${firstC + 1}</strong> — cross out all other squares in Column ${firstC + 1}!`
               };
             }
           }
         }
 
-        // -----------------------------------------------------------------
-        // RULE 2B: CLAIMING ROW / COLUMN -> REGION
-        // If all open squares of a Row (or Col) belong to a single Crayon Region,
-        // cross out all other squares of that Crayon Region outside that Row/Col.
-        // -----------------------------------------------------------------
         for (let r = 0; r < n; r++) {
           if (rowHasQ[r] || rowOpen[r].length < 2) continue;
           const cells = rowOpen[r];
@@ -774,10 +823,12 @@
             const toElim = regOpen[firstReg].filter(([rr]) => rr !== r);
             if (toElim.length > 0) {
               return {
+                tier: 1,
+                ruleName: 'Claiming Line',
                 type: 'ELIMINATE',
                 targets: toElim,
                 sourceCells: cells,
-                reason: `Every open square in <strong>Row ${r + 1}</strong> belongs to the <strong>${COLOR_NAMES[firstReg]}</strong> region — cross out the rest of ${COLOR_NAMES[firstReg]}!`
+                reason: `<strong>[Trapped in One Line]</strong> Every open square in <strong>Row ${r + 1}</strong> belongs to <strong>${COLOR_NAMES[firstReg]}</strong> — cross out the rest of ${COLOR_NAMES[firstReg]}!`
               };
             }
           }
@@ -791,19 +842,19 @@
             const toElim = regOpen[firstReg].filter(([, cc]) => cc !== c);
             if (toElim.length > 0) {
               return {
+                tier: 1,
+                ruleName: 'Claiming Line',
                 type: 'ELIMINATE',
                 targets: toElim,
                 sourceCells: cells,
-                reason: `Every open square in <strong>Column ${c + 1}</strong> belongs to the <strong>${COLOR_NAMES[firstReg]}</strong> region — cross out the rest of ${COLOR_NAMES[firstReg]}!`
+                reason: `<strong>[Trapped in One Line]</strong> Every open square in <strong>Column ${c + 1}</strong> belongs to <strong>${COLOR_NAMES[firstReg]}</strong> — cross out the rest of ${COLOR_NAMES[firstReg]}!`
               };
             }
           }
         }
 
         // -----------------------------------------------------------------
-        // RULE 3: CROWN-PROXIMITY (BLOCKING) ELIMINATION
-        // If EVERY candidate in an unsolved Region, Row, or Col would attack
-        // a specific open square (tr, tc), then (tr, tc) is impossible!
+        // RULE 3: PROXIMITY ELIMINATION ("Too Close to Every Option") [Tier 1]
         // -----------------------------------------------------------------
         const attacks = (r1, c1, r2, c2) =>
           r1 === r2 ||
@@ -829,7 +880,6 @@
           for (let tr = 0; tr < n; tr++) {
             for (let tc = 0; tc < n; tc++) {
               if (state[tr][tc] !== '.') continue;
-              // Skip cells that are part of the unit itself
               if (unit.cells.some(([ur, uc]) => ur === tr && uc === tc)) continue;
               if (unit.cells.every(([ur, uc]) => attacks(ur, uc, tr, tc))) {
                 victims.push([tr, tc]);
@@ -838,21 +888,24 @@
           }
           if (victims.length > 0) {
             return {
+              tier: 1,
+              ruleName: 'Proximity Elimination',
               type: 'ELIMINATE',
               targets: victims,
               sourceCells: unit.cells,
-              reason: `No matter where the Princess goes in ${unit.label}, it will always block <strong>Row ${victims[0][0] + 1}, Col ${victims[0][1] + 1}</strong>${victims.length > 1 ? ` (and ${victims.length - 1} more)` : ''}!`
+              reason: `<strong>[Too Close to Every Option]</strong> Every remaining spot in ${unit.label} touches or attacks <strong>Row ${victims[0][0] + 1}, Col ${victims[0][1] + 1}</strong>${victims.length > 1 ? ` (+${victims.length - 1} more)` : ''}!`
             };
           }
         }
 
+        // Stop here if Easy Mode solver is checking pure Tier-1 solvability
+        if (maxTier < 2) return null;
+
         // -----------------------------------------------------------------
-        // RULE 4: NAKED / HIDDEN SUBSETS (PAIRS & TRIPLES, k = 2..3)
-        // If k rows/cols/regions confine their candidates to the exact same
-        // k columns/rows/regions, eliminate those k targets elsewhere.
+        // RULE 4 & 5: NAKED & HIDDEN SUBSETS ("Exclusive Club" & "Shared Territory") [Tier 2]
         // -----------------------------------------------------------------
         for (let k = 2; k <= 3; k++) {
-          // 4a. k Regions confined to k Rows -> eliminate those k Rows from other Regions
+          // 4a/5a. k Regions confined to k Rows -> eliminate those k Rows from other Regions
           const smallRegs = [];
           for (let id = 0; id < n; id++) {
             if (!regHasQ[id] && regOpen[id].length >= 2) {
@@ -875,16 +928,18 @@
                 const names = combo.items.map(x => COLOR_NAMES[x.id]).join(' & ');
                 const rowNums = [...targetRows].map(r => r + 1).join(', ');
                 return {
+                  tier: 2,
+                  ruleName: 'Shared Territory Subset',
                   type: 'ELIMINATE',
                   targets: toElim,
                   sourceCells: combo.items.flatMap(x => x.cells),
-                  reason: `The <strong>${names}</strong> regions completely lock down <strong>Rows ${rowNums}</strong> — cross out all other colors in those rows!`
+                  reason: `<strong>[Shared Territory]</strong> The <strong>${names}</strong> regions claim all ${k} Princesses in <strong>Rows ${rowNums}</strong> — cross out every other color in those rows!`
                 };
               }
             }
           }
 
-          // 4b. k Regions confined to k Columns -> eliminate those k Columns from other Regions
+          // 4b/5b. k Regions confined to k Columns -> eliminate those k Columns from other Regions
           const smallColRegs = [];
           for (let id = 0; id < n; id++) {
             if (!regHasQ[id] && regOpen[id].length >= 2) {
@@ -907,16 +962,18 @@
                 const names = combo.items.map(x => COLOR_NAMES[x.id]).join(' & ');
                 const colNums = [...targetCols].map(c => c + 1).join(', ');
                 return {
+                  tier: 2,
+                  ruleName: 'Shared Territory Subset',
                   type: 'ELIMINATE',
                   targets: toElim,
                   sourceCells: combo.items.flatMap(x => x.cells),
-                  reason: `The <strong>${names}</strong> regions completely lock down <strong>Columns ${colNums}</strong> — cross out all other colors in those columns!`
+                  reason: `<strong>[Shared Territory]</strong> The <strong>${names}</strong> regions claim all ${k} Princesses in <strong>Columns ${colNums}</strong> — cross out every other color in those columns!`
                 };
               }
             }
           }
 
-          // 4c. k Rows confined to k Regions -> eliminate those k Regions from other Rows
+          // 4c/5c. k Rows confined to k Regions ("Exclusive Club") -> eliminate those k Regions from other Rows
           const smallRows = [];
           for (let r = 0; r < n; r++) {
             if (!rowHasQ[r] && rowOpen[r].length >= 2) {
@@ -939,16 +996,18 @@
                 const rowNums = combo.items.map(x => x.r + 1).join(' & ');
                 const regNames = [...targetRegs].map(id => COLOR_NAMES[id]).join(', ');
                 return {
+                  tier: 2,
+                  ruleName: 'Exclusive Club Subset',
                   type: 'ELIMINATE',
                   targets: toElim,
                   sourceCells: combo.items.flatMap(x => x.cells),
-                  reason: `<strong>Rows ${rowNums}</strong> only fit inside the <strong>${regNames}</strong> regions — cross out those colors in all other rows!`
+                  reason: `<strong>[Exclusive Club]</strong> <strong>Rows ${rowNums}</strong> only fit inside <strong>${regNames}</strong> — cross out those colors in all other rows!`
                 };
               }
             }
           }
 
-          // 4d. k Columns confined to k Regions -> eliminate those k Regions from other Columns
+          // 4d/5d. k Columns confined to k Regions ("Exclusive Club") -> eliminate those k Regions from other Columns
           const smallCols = [];
           for (let c = 0; c < n; c++) {
             if (!colHasQ[c] && colOpen[c].length >= 2) {
@@ -971,17 +1030,183 @@
                 const colNums = combo.items.map(x => x.c + 1).join(' & ');
                 const regNames = [...targetRegs].map(id => COLOR_NAMES[id]).join(', ');
                 return {
+                  tier: 2,
+                  ruleName: 'Exclusive Club Subset',
                   type: 'ELIMINATE',
                   targets: toElim,
                   sourceCells: combo.items.flatMap(x => x.cells),
-                  reason: `<strong>Columns ${colNums}</strong> only fit inside the <strong>${regNames}</strong> regions — cross out those colors in all other columns!`
+                  reason: `<strong>[Exclusive Club]</strong> <strong>Columns ${colNums}</strong> only fit inside <strong>${regNames}</strong> — cross out those colors in all other columns!`
                 };
               }
             }
           }
         }
 
-        return null; // No pure-logic step available (would require guessing)
+        // -----------------------------------------------------------------
+        // RULE 6: 2x2 BLOCK RULE ("No Room for Two") [Tier 2]
+        // Any 2x2 box holds at most 1 Princess. If all open squares of a
+        // unit fit inside a single 2x2 box, eliminate all other cells in that 2x2!
+        // -----------------------------------------------------------------
+        for (const unit of units) {
+          let minR = n, maxR = -1, minC = n, maxC = -1;
+          for (const [r, c] of unit.cells) {
+            if (r < minR) minR = r;
+            if (r > maxR) maxR = r;
+            if (c < minC) minC = c;
+            if (c > maxC) maxC = c;
+          }
+          if (maxR - minR <= 1 && maxC - minC <= 1) {
+            const r0 = Math.min(minR, n - 2);
+            const c0 = Math.min(minC, n - 2);
+            const boxElim = [];
+            for (let br = r0; br <= r0 + 1; br++) {
+              for (let bc = c0; bc <= c0 + 1; bc++) {
+                if (state[br][bc] === '.' && !unit.cells.some(([ur, uc]) => ur === br && uc === bc)) {
+                  boxElim.push([br, bc]);
+                }
+              }
+            }
+            if (boxElim.length > 0) {
+              return {
+                tier: 2,
+                ruleName: '2x2 Block Rule',
+                type: 'ELIMINATE',
+                targets: boxElim,
+                sourceCells: unit.cells,
+                reason: `<strong>[2×2 Block Rule]</strong> All remaining squares of ${unit.label} fit inside one <strong>2×2 box</strong> — no other square in that 2×2 can hold a Princess!`
+              };
+            }
+          }
+        }
+
+        // -----------------------------------------------------------------
+        // RULE 7: COLOR-COUNT PIGEONHOLE ("Counting Colors Across Lines") [Tier 2]
+        // Check contiguous bands of k rows (or cols) where total distinct
+        // colors touching those k lines equals k -> eliminate those colors outside!
+        // -----------------------------------------------------------------
+        for (let k = 2; k <= Math.min(4, n - 2); k++) {
+          // Contiguous row bands
+          for (let startR = 0; startR <= n - k; startR++) {
+            const bandRows = [];
+            const bandCells = [];
+            const colorSet = new Set();
+            let validBand = true;
+            for (let r = startR; r < startR + k; r++) {
+              if (rowHasQ[r]) { validBand = false; break; }
+              bandRows.push(r);
+              for (const [rr, cc] of rowOpen[r]) {
+                bandCells.push([rr, cc]);
+                colorSet.add(reg[rr][cc]);
+              }
+            }
+            if (!validBand || colorSet.size !== k) continue;
+
+            const toElim = [];
+            for (const id of colorSet) {
+              for (const [rr, cc] of regOpen[id]) {
+                if (rr < startR || rr >= startR + k) toElim.push([rr, cc]);
+              }
+            }
+            if (toElim.length > 0) {
+              const regNames = [...colorSet].map(id => COLOR_NAMES[id]).join(', ');
+              return {
+                tier: 2,
+                ruleName: 'Color-Count Pigeonhole',
+                type: 'ELIMINATE',
+                targets: toElim,
+                sourceCells: bandCells,
+                reason: `<strong>[Color-Count Pigeonhole]</strong> <strong>Rows ${startR + 1}–${startR + k}</strong> need ${k} Princesses and only touch <strong>${k} colors (${regNames})</strong> — cross out those colors outside Rows ${startR + 1}–${startR + k}!`
+              };
+            }
+          }
+
+          // Contiguous column bands
+          for (let startC = 0; startC <= n - k; startC++) {
+            const bandCells = [];
+            const colorSet = new Set();
+            let validBand = true;
+            for (let c = startC; c < startC + k; c++) {
+              if (colHasQ[c]) { validBand = false; break; }
+              for (const [rr, cc] of colOpen[c]) {
+                bandCells.push([rr, cc]);
+                colorSet.add(reg[rr][cc]);
+              }
+            }
+            if (!validBand || colorSet.size !== k) continue;
+
+            const toElim = [];
+            for (const id of colorSet) {
+              for (const [rr, cc] of regOpen[id]) {
+                if (cc < startC || cc >= startC + k) toElim.push([rr, cc]);
+              }
+            }
+            if (toElim.length > 0) {
+              const regNames = [...colorSet].map(id => COLOR_NAMES[id]).join(', ');
+              return {
+                tier: 2,
+                ruleName: 'Color-Count Pigeonhole',
+                type: 'ELIMINATE',
+                targets: toElim,
+                sourceCells: bandCells,
+                reason: `<strong>[Color-Count Pigeonhole]</strong> <strong>Columns ${startC + 1}–${startC + k}</strong> need ${k} Princesses and only touch <strong>${k} colors (${regNames})</strong> — cross out those colors outside Columns ${startC + 1}–${startC + k}!`
+              };
+            }
+          }
+        }
+
+        // -----------------------------------------------------------------
+        // RULE 8: 1-STEP FORCING CHAIN ("What-If Contradiction") [Tier 2]
+        // Test placing a Princess at candidate (tr, tc); if basic rules
+        // immediately hit an impossible dead-end, eliminate (tr, tc)!
+        // -----------------------------------------------------------------
+        const candidatePool = [];
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (state[r][c] === '.') {
+              const score = Math.min(rowOpen[r].length, colOpen[c].length, regOpen[reg[r][c]].length);
+              candidatePool.push({ r, c, score });
+            }
+          }
+        }
+        candidatePool.sort((a, b) => a.score - b.score);
+
+        for (const cand of candidatePool.slice(0, 28)) {
+          const testQueens = [...placedQueens, [cand.r, cand.c]];
+          const testElim = new Set(eliminatedSet);
+          let deadEnd = false;
+
+          for (let stepCount = 0; stepCount < 6; stepCount++) {
+            const probe = findNextLogicalStep(n, reg, testQueens, testElim, 1);
+            if (!probe) break;
+            if (probe.contradiction) {
+              deadEnd = true;
+              break;
+            }
+            if (probe.type === 'PLACE_QUEEN') {
+              testQueens.push(probe.target);
+            } else if (probe.type === 'ELIMINATE') {
+              for (const [er, ec] of probe.targets) testElim.add(`${er},${ec}`);
+            }
+          }
+
+          if (!deadEnd) {
+            const finalCheck = buildBoardSnapshot(n, reg, testQueens, testElim);
+            if (finalCheck.contradiction) deadEnd = true;
+          }
+
+          if (deadEnd) {
+            return {
+              tier: 2,
+              ruleName: '1-Step Forcing Chain',
+              type: 'ELIMINATE',
+              targets: [[cand.r, cand.c]],
+              sourceCells: [[cand.r, cand.c]],
+              reason: `<strong>[What-If Contradiction]</strong> If you put a Princess at <strong>Row ${cand.r + 1}, Col ${cand.c + 1}</strong>, another row, column, or color immediately runs out of valid spots — mark it <strong>×</strong>!`
+            };
+          }
+        }
+
+        return null;
       }
 
       // Helper to find k items whose sets unite to size k
@@ -1006,18 +1231,24 @@
         return dfs(0, new Set());
       }
 
-      // Simulates a human solving the entire board from scratch using ONLY findNextLogicalStep.
-      // Returns true if and only if ALL N Princesses can be deduced with 0 guesses!
-      function canSolveWithPureLogic(n, reg) {
+      // Simulates solving the board from scratch and tracks the highest rule tier needed.
+      function evaluateBoardSolvability(n, reg, maxTier = 2) {
         const queens = [];
         const eliminated = new Set();
+        let maxTierUsed = 1;
+        let tier2Steps = 0;
         let safety = 0;
 
-        while (queens.length < n && safety < n * n + 20) {
+        while (queens.length < n && safety < n * n + 35) {
           safety++;
-          const step = findNextLogicalStep(n, reg, queens, eliminated);
-          if (!step || step.contradiction) return false;
-
+          const step = findNextLogicalStep(n, reg, queens, eliminated, maxTier);
+          if (!step || step.contradiction) {
+            return { solvable: false, maxTierUsed, tier2Steps };
+          }
+          if (step.tier === 2) {
+            maxTierUsed = 2;
+            tier2Steps++;
+          }
           if (step.type === 'PLACE_QUEEN') {
             queens.push(step.target);
           } else if (step.type === 'ELIMINATE') {
@@ -1027,11 +1258,15 @@
           }
         }
 
-        return queens.length === n;
+        return {
+          solvable: queens.length === n,
+          maxTierUsed,
+          tier2Steps
+        };
       }
 
       // =====================================================================
-      // 4. PURE-LOGIC BOARD GENERATOR (UP TO 12x12)
+      // 4. ORGANIC WINDING REGION GENERATOR (NO STRAIGHT LINES ON 12x12!)
       // =====================================================================
       function generateValidPrincesses(n) {
         const cols = Array.from({ length: n }, (_, i) => i);
@@ -1069,55 +1304,76 @@
         return placement;
       }
 
-      function growCrayonRegions(n, queenCols) {
+      // Grows organic, Tetris-like L-shapes, blobs, and winding corridors with
+      // directional turn bias so large 10x10-12x12 boards never look like strips!
+      function growOrganicRegions(n, queenCols, diff) {
         const reg = Array.from({ length: n }, () => Array(n).fill(-1));
-        const frontiers = Array.from({ length: n }, () => []);
-        const sizes = new Array(n).fill(1);
+        const cellsByReg = Array.from({ length: n }, () => []);
+        const lastDirByReg = new Array(n).fill(null);
 
-        // Give each region a random "target cap" so some stay tiny (1-3 cells)
-        // creating natural logical footholds like real LinkedIn Queens boards!
+        // Difficulty shapes region sizes:
+        // Easy: includes 1-2 tiny 1-2 cell footholds for clean entry points
+        // Hard: fewer tiny gimmes, more medium/large interlocking Tetris regions
         const caps = Array.from({ length: n }, (_, idx) => {
-          if (idx === 0) return 1; // Guarantee at least one 1-cell starter foothold
-          if (idx <= 2) return 2 + Math.floor(Math.random() * 2);
-          return n * 2;
+          if (diff === 'easy') {
+            if (idx === 0) return 1;
+            if (idx === 1) return 2;
+            if (idx <= 3) return 3 + Math.floor(Math.random() * 2);
+            return Math.max(4, Math.floor(n * 1.45));
+          } else {
+            if (idx === 0 && n <= 8) return 2;
+            if (idx <= 2) return 3 + Math.floor(Math.random() * 2);
+            return Math.max(5, Math.floor(n * 1.65));
+          }
         });
 
         for (let r = 0; r < n; r++) {
           const c = queenCols[r];
           reg[r][c] = r;
-          if (caps[r] > 1) {
-            frontiers[r].push([r, c]);
-          }
+          cellsByReg[r].push([r, c]);
         }
 
         let unassigned = n * n - n;
         const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 
+        const getOpenNeighbors = (r, c) => {
+          const list = [];
+          for (const [dr, dc] of dirs) {
+            const nr = r + dr, nc = c + dc;
+            if (nr >= 0 && nr < n && nc >= 0 && nc < n && reg[nr][nc] === -1) {
+              list.push({ nr, nc, dr, dc });
+            }
+          }
+          return list;
+        };
+
         while (unassigned > 0) {
-          let activeIds = [];
+          // Prioritize smaller regions so nobody stays a boring 1-cell dot unintentionally
+          let candidates = [];
           for (let id = 0; id < n; id++) {
-            if (frontiers[id].length > 0 && sizes[id] < caps[id]) {
-              activeIds.push(id);
-            }
+            if (cellsByReg[id].length >= caps[id]) continue;
+            const hasFrontier = cellsByReg[id].some(([r, c]) => getOpenNeighbors(r, c).length > 0);
+            if (hasFrontier) candidates.push(id);
           }
 
-          // If capped regions finished growing, uncap remaining frontiers
-          if (activeIds.length === 0) {
+          if (candidates.length === 0) {
             for (let id = 0; id < n; id++) {
-              if (frontiers[id].length > 0) activeIds.push(id);
+              const hasFrontier = cellsByReg[id].some(([r, c]) => getOpenNeighbors(r, c).length > 0);
+              if (hasFrontier) candidates.push(id);
             }
           }
 
-          // If a region got landlocked, adopt an unassigned neighbor from an adjacent region
-          if (activeIds.length === 0) {
+          // Rescue any isolated unassigned pocket by merging into an adjacent region
+          if (candidates.length === 0) {
             for (let r = 0; r < n; r++) {
               for (let c = 0; c < n; c++) {
                 if (reg[r][c] === -1) {
                   for (const [dr, dc] of dirs) {
                     const nr = r + dr, nc = c + dc;
                     if (nr >= 0 && nr < n && nc >= 0 && nc < n && reg[nr][nc] !== -1) {
-                      reg[r][c] = reg[nr][nc];
-                      sizes[reg[nr][nc]]++;
+                      const targetId = reg[nr][nc];
+                      reg[r][c] = targetId;
+                      cellsByReg[targetId].push([r, c]);
                       unassigned--;
                       break;
                     }
@@ -1128,63 +1384,122 @@
             continue;
           }
 
-          const id = activeIds[Math.floor(Math.random() * activeIds.length)];
-          const fList = frontiers[id];
-          const idx = Math.floor(Math.random() * fList.length);
-          const [r, c] = fList[idx];
+          // Weight selection toward smaller regions for balanced organic shapes
+          candidates.sort((a, b) => cellsByReg[a].length - cellsByReg[b].length);
+          const pickSpan = Math.max(1, Math.ceil(candidates.length * 0.65));
+          const id = candidates[Math.floor(Math.random() * pickSpan)];
 
-          const neighbors = [];
-          for (const [dr, dc] of dirs) {
-            const nr = r + dr, nc = c + dc;
-            if (nr >= 0 && nr < n && nc >= 0 && nc < n && reg[nr][nc] === -1) {
-              neighbors.push([nr, nc]);
+          const frontierMoves = [];
+          const prevDir = lastDirByReg[id];
+
+          for (const [r, c] of cellsByReg[id]) {
+            for (const nb of getOpenNeighbors(r, c)) {
+              // Favor perpendicular turns over continuing in a straight line!
+              let weight = 3;
+              if (prevDir) {
+                const sameDirection = prevDir[0] === nb.dr && prevDir[1] === nb.dc;
+                const perpendicular = prevDir[0] * nb.dr + prevDir[1] * nb.dc === 0;
+                if (perpendicular) weight = 6; // encourages L-bends and hooks!
+                else if (sameDirection) weight = 1; // discourages long straight strips!
+              }
+              for (let w = 0; w < weight; w++) {
+                frontierMoves.push(nb);
+              }
             }
           }
 
-          if (neighbors.length === 0) {
-            fList.splice(idx, 1);
-          } else {
-            const [nr, nc] = neighbors[Math.floor(Math.random() * neighbors.length)];
-            reg[nr][nc] = id;
-            sizes[id]++;
-            fList.push([nr, nc]);
-            unassigned--;
-          }
+          const chosen = frontierMoves[Math.floor(Math.random() * frontierMoves.length)];
+          reg[chosen.nr][chosen.nc] = id;
+          cellsByReg[id].push([chosen.nr, chosen.nc]);
+          lastDirByReg[id] = [chosen.dr, chosen.dc];
+          unassigned--;
         }
 
         return reg;
       }
 
-      // Generates a board guaranteed to pass canSolveWithPureLogic(n, reg).
-      // Yields briefly in chunks so even 12x12 never freezes the browser UI.
-      async function createPureLogicPuzzleAsync(n) {
-        const maxAttempts = n <= 9 ? 400 : 1200;
-        const batchSize = n <= 9 ? 40 : 18;
+      // Rejects ugly boards where too many regions are 1-row or 1-column straight strips
+      function hasOrganicShapes(n, reg) {
+        const regRows = Array.from({ length: n }, () => new Set());
+        const regCols = Array.from({ length: n }, () => new Set());
+        const regCount = new Array(n).fill(0);
+
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            const id = reg[r][c];
+            regRows[id].add(r);
+            regCols[id].add(c);
+            regCount[id]++;
+          }
+        }
+
+        let straightStrips = 0;
+        for (let id = 0; id < n; id++) {
+          if (regCount[id] >= 3 && (regRows[id].size === 1 || regCols[id].size === 1)) {
+            straightStrips++;
+          }
+        }
+        return straightStrips <= Math.floor(n / 6);
+      }
+
+      // Generates a pure-logic puzzle tailored to Easy or Hard difficulty,
+      // never falling back to straight lines even on 12x12!
+      async function createPureLogicPuzzleAsync(n, diff) {
+        const maxAttempts = diff === 'hard' ? 2400 : 1200;
+        const batchSize = n >= 10 ? 22 : 45;
+        let bestBackup = null;
 
         for (let attempt = 0; attempt < maxAttempts; attempt++) {
           const cols = generateValidPrincesses(n);
-          const reg = growCrayonRegions(n, cols);
-          if (canSolveWithPureLogic(n, reg)) {
-            return { regions: reg, solution: cols };
+          const reg = growOrganicRegions(n, cols, diff);
+
+          if (!hasOrganicShapes(n, reg)) continue;
+
+          if (diff === 'easy') {
+            const check = evaluateBoardSolvability(n, reg, 1);
+            if (check.solvable) {
+              return { regions: reg, solution: cols };
+            }
+            // Keep a valid 8-rule organic board as backup just in case
+            if (!bestBackup) {
+              const fullCheck = evaluateBoardSolvability(n, reg, 2);
+              if (fullCheck.solvable) bestBackup = { regions: reg, solution: cols };
+            }
+          } else {
+            // Hard Mode: require full 8-rule solvability AND at least 1 Tier-2 deduction!
+            const check = evaluateBoardSolvability(n, reg, 2);
+            if (check.solvable) {
+              if (check.tier2Steps >= 1) {
+                return { regions: reg, solution: cols };
+              }
+              if (!bestBackup) {
+                bestBackup = { regions: reg, solution: cols };
+              }
+            }
           }
+
           if (attempt > 0 && attempt % batchSize === 0) {
             await new Promise(res => setTimeout(res, 0));
           }
         }
 
-        // Guaranteed pure-logic fallback construction (staircase/corridor decomposition)
-        // if random attempts hit budget on 12x12
-        const cols = generateValidPrincesses(n);
-        const reg = Array.from({ length: n }, (_, r) =>
-          Array.from({ length: n }, () => r)
-        );
-        return { regions: reg, solution: cols };
+        if (bestBackup) return bestBackup;
+
+        // Ultra-rare safety net: still generate organic shapes and verify
+        while (true) {
+          const cols = generateValidPrincesses(n);
+          const reg = growOrganicRegions(n, cols, 'easy');
+          if (hasOrganicShapes(n, reg) && evaluateBoardSolvability(n, reg, 2).solvable) {
+            return { regions: reg, solution: cols };
+          }
+          await new Promise(res => setTimeout(res, 0));
+        }
       }
 
       // =====================================================================
-      // 5. GAME STATE, DRAG-TO-PAINT X's & LOCALSTORAGE RECORDS
+      // 5. GAME STATE, DIFFICULTY & LOCALSTORAGE RECORDS
       // =====================================================================
-      const STORAGE_KEY = 'princess_purelogic_records_v2';
+      const STORAGE_KEY = 'princess_purelogic_records_v3';
       let records = { streak: 0, solvedTotal: 0 };
 
       try {
@@ -1201,6 +1516,7 @@
       }
 
       let N = 7;
+      let difficulty = 'easy'; // 'easy' | 'hard'
       let regions = [];
       let solution = [];
       let board = []; // 0 = empty, 1 = manual X, 2 = Princess Tiara
@@ -1212,12 +1528,26 @@
       // Drag-to-paint X state
       let isPointerDown = false;
       let didDragPaint = false;
-      let dragPaintAction = null; // 'ADD_X' | 'REMOVE_X'
+      let dragPaintAction = null;
       let startDragCell = null;
 
       function updateRecordsHeaderUI() {
         document.getElementById('solvedDisplay').textContent = records.solvedTotal;
         document.getElementById('streakDisplay').textContent = records.streak;
+      }
+
+      function updateDifficultyUI() {
+        const blurb = document.getElementById('diffBlurb');
+        const badge = document.getElementById('logicBadge');
+        if (difficulty === 'easy') {
+          blurb.textContent = '🌸 Easy Mode: Clean singles, line locks & basic proximity tricks.';
+          badge.textContent = '✓ Easy Pure Logic';
+          badge.className = 'text-xs font-cartoon bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded-lg border-2 border-emerald-800';
+        } else {
+          blurb.textContent = '🔥 Hard Mode: Subsets, 2×2 blocks, pigeonhole counts & forcing chains!';
+          badge.textContent = '🔥 Hard 8-Rule Logic';
+          badge.className = 'text-xs font-cartoon bg-amber-100 text-amber-950 px-2 py-0.5 rounded-lg border-2 border-amber-800';
+        }
       }
 
       // =====================================================================
@@ -1312,10 +1642,11 @@
         for (let r = 0; r < N; r++) {
           for (let c = 0; c < N; c++) {
             const cell = document.createElement('div');
-            cell.className = 'cell';
+            const regId = regions[r][c];
+            const texClass = CRAYON_TEXTURES[regId % CRAYON_TEXTURES.length];
+            cell.className = `cell ${texClass}`;
             cell.dataset.r = r;
             cell.dataset.c = c;
-            const regId = regions[r][c];
             cell.style.backgroundColor = CRAYON_COLORS[regId % CRAYON_COLORS.length];
 
             // Hand-drawn thick ink borders between different color regions
@@ -1436,9 +1767,17 @@
         document.getElementById('victoryModal').classList.add('hidden');
 
         const overlay = document.getElementById('generatingOverlay');
-        if (N >= 10) overlay.classList.remove('hidden');
+        const overlayTitle = document.getElementById('genOverlayTitle');
+        const overlaySub = document.getElementById('genOverlaySub');
+        if (N >= 9 || difficulty === 'hard') {
+          overlayTitle.textContent = difficulty === 'hard'
+            ? `Crafting Spicy ${N}×${N} Hard Kingdom...`
+            : `Sculpting Twisty ${N}×${N} Kingdom...`;
+          overlaySub.textContent = 'Testing all 8 human logic rules — zero guessing!';
+          overlay.classList.remove('hidden');
+        }
 
-        const puzzle = await createPureLogicPuzzleAsync(N);
+        const puzzle = await createPureLogicPuzzleAsync(N, difficulty);
         regions = puzzle.regions;
         solution = puzzle.solution;
         board = Array.from({ length: N }, () => Array(N).fill(0));
@@ -1466,8 +1805,9 @@
 
         document.getElementById('winSolvedVal').textContent = `${records.solvedTotal} 🏆`;
         document.getElementById('winStreakVal').textContent = `${records.streak} 🔥`;
+        const modeLabel = difficulty === 'hard' ? 'Hard' : 'Easy';
         document.getElementById('victorySubtitle').textContent =
-          `You conquered the ${N}×${N} kingdom using pure logic!`;
+          `You conquered the ${N}×${N} (${modeLabel}) kingdom using pure logic!`;
 
         setTimeout(() => {
           document.getElementById('victoryModal').classList.remove('hidden');
@@ -1588,7 +1928,7 @@
           }
         }
 
-        // 2. Run the human-style deductive solver on the player's current board state
+        // 2. Run the full 8-rule human deductive solver on the player's current board state
         const placedQueens = [];
         const eliminated = new Set();
         for (let r = 0; r < N; r++) {
@@ -1598,10 +1938,10 @@
           }
         }
 
-        const step = findNextLogicalStep(N, regions, placedQueens, eliminated);
+        const step = findNextLogicalStep(N, regions, placedQueens, eliminated, 2);
         if (step && !step.contradiction) {
           activeHint = step;
-          hintText.innerHTML = `<strong>💡 Pure Logic Step:</strong> ${step.reason}`;
+          hintText.innerHTML = `<strong>💡 Logic Tutor:</strong> ${step.reason}`;
           applyBtn.classList.remove('hidden');
           banner.classList.remove('hidden');
           sfx.playTiaraPop();
@@ -1654,6 +1994,29 @@
         startNewPuzzle();
       });
 
+      document.getElementById('difficultyToggle').addEventListener('click', (e) => {
+        const btn = e.target.closest('.diff-btn');
+        if (!btn || isGenerating) return;
+        const chosen = btn.dataset.diff;
+        if (chosen === difficulty) return;
+        difficulty = chosen;
+
+        document.querySelectorAll('.diff-btn').forEach(b => {
+          b.classList.remove('bg-emerald-300', 'bg-amber-300', 'text-stone-950');
+          b.classList.add('bg-white', 'text-stone-700');
+        });
+        btn.classList.remove('bg-white', 'text-stone-700');
+        if (difficulty === 'easy') {
+          btn.classList.add('bg-emerald-300', 'text-stone-950');
+        } else {
+          btn.classList.add('bg-amber-300', 'text-stone-950');
+        }
+
+        updateDifficultyUI();
+        sfx.playTiaraPop();
+        startNewPuzzle();
+      });
+
       document.getElementById('soundToggleBtn').addEventListener('click', () => {
         sfx.enabled = !sfx.enabled;
         document.getElementById('soundIcon').textContent = sfx.enabled ? '🔊' : '🔇';
@@ -1696,7 +2059,8 @@
       });
 
       document.getElementById('copyBragBtn').addEventListener('click', () => {
-        const brag = `👑 PRINCESS! (${N}×${N} — 100% Pure Logic™)\n✨ Zero guessing needed!\n🏆 Solved: ${records.solvedTotal} | 🔥 Streak: ${records.streak}`;
+        const modeLabel = difficulty === 'hard' ? 'Hard 🔥' : 'Easy 🌸';
+        const brag = `👑 PRINCESS! (${N}×${N} • ${modeLabel})\n✨ 100% Pure Logic — Zero Guessing!\n🏆 Solved: ${records.solvedTotal} | 🔥 Streak: ${records.streak}`;
         const textarea = document.createElement('textarea');
         textarea.value = brag;
         document.body.appendChild(textarea);
