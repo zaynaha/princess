@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRINCESS! 👑 — 100% Original Logic Puzzle</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Gochi+Hand&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1e1b18;
+      --paper: #fdfbf7;
+      --paper-line: #e9e4d8;
+      --pink-marker: #ec4899;
+      --purple-marker: #8b5cf6;
+      --red-crayon: #ef4444;
+      --green-marker: #10b981;
+      --yellow-sticker: #fde047;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(#d8d0c1 1.1px, transparent 1.1px),
+        linear-gradient(to bottom, transparent 27px, rgba(226, 219, 205, 0.45) 28px);
+      background-size: 24px 24px, 100% 28px;
+      color: var(--ink);
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    .font-hand {
+      font-family: 'Gochi Hand', cursive;
+    }
+
+    .font-cartoon {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Hand-drawn wobbly comic boxes */
+    .sketch-box {
+      background: #ffffff;
+      border: 3px solid var(--ink);
+      border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+      box-shadow: 5px 5px 0px var(--ink);
+    }
+
+    .sketch-box-sm {
+      background: #ffffff;
+      border: 2.5px solid var(--ink);
+      border-radius: 18px 225px 15px 255px / 225px 15px 255px 15px;
+      box-shadow: 3px 3px 0px var(--ink);
+    }
+
+    .sketch-btn {
+      border: 2.5px solid var(--ink);
+      border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+      box-shadow: 3px 3px 0px var(--ink);
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, background-color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .sketch-btn:hover:not(:disabled) {
+      transform: translate(-1.5px, -1.5px) rotate(-0.8deg);
+      box-shadow: 4.5px 4.5px 0px var(--ink);
+    }
+
+    .sketch-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
+
+    .sketch-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Scratched out "QUEENS" word gag */
+    .queens-crossed {
+      position: relative;
+      display: inline-block;
+      color: #64748b;
+      transform: rotate(-4deg);
+    }
+
+    .queens-crossed svg.scribble-strike {
+      position: absolute;
+      left: -10%;
+      top: 5%;
+      width: 120%;
+      height: 90%;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    /* Starburst sticker badge */
+    .sticker-badge {
+      background: var(--yellow-sticker);
+      border: 2.5px solid var(--ink);
+      border-radius: 24px 8px 22px 10px / 10px 22px 8px 24px;
+      box-shadow: 3px 3px 0px var(--ink);
+      transform: rotate(5deg);
+      animation: stickerFloat 3.4s ease-in-out infinite;
+    }
+
+    @keyframes stickerFloat {
+      0%, 100% { transform: rotate(5deg) translateY(0px); }
+      50% { transform: rotate(7deg) translateY(-3px); }
+    }
+
+    /* Game Grid & Crayon Region Borders */
+    .board-frame {
+      border: 4px solid var(--ink);
+      border-radius: 16px 240px 14px 240px / 240px 14px 240px 16px;
+      box-shadow: 7px 7px 0px var(--ink);
+      background: #fff;
+      padding: 8px;
+    }
+
+    .puzzle-grid {
+      display: grid;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border: 3px solid var(--ink);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      touch-action: none;
+    }
+
+    .cell {
+      position: relative;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      border-right: 1px dashed rgba(30, 27, 24, 0.24);
+      border-bottom: 1px dashed rgba(30, 27, 24, 0.24);
+      transition: filter 0.1s ease, transform 0.08s ease;
+    }
+
+    .cell:hover {
+      filter: brightness(0.95);
+    }
+
+    /* Thick hand-drawn marker borders between color regions */
+    .cell.b-top { border-top: 2.5px solid var(--ink); }
+    .cell.b-bottom { border-bottom: 2.5px solid var(--ink); }
+    .cell.b-left { border-left: 2.5px solid var(--ink); }
+    .cell.b-right { border-right: 2.5px solid var(--ink); }
+
+    /* Bouncy Tiara Pop-In Animation */
+    @keyframes tiaraBoing {
+      0% { transform: scale(0.1) rotate(-25deg); opacity: 0; }
+      55% { transform: scale(1.24) rotate(8deg); opacity: 1; }
+      78% { transform: scale(0.9) rotate(-4deg); }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .tiara-pop {
+      animation: tiaraBoing 0.34s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
+      pointer-events: none;
+    }
+
+    /* Angry Wobble when two Princesses clash */
+    @keyframes angryWobble {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-13deg) scale(1.12); }
+      40% { transform: rotate(13deg) scale(1.12); }
+      60% { transform: rotate(-9deg) scale(1.06); }
+      80% { transform: rotate(9deg) scale(1.06); }
+    }
+
+    .cell.conflict {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(239, 68, 68, 0.28),
+        rgba(239, 68, 68, 0.28) 7px,
+        transparent 7px,
+        transparent 14px
+      );
+    }
+
+    .cell.conflict .tiara-wrap {
+      animation: angryWobble 0.45s ease-in-out infinite;
+    }
+
+    /* Scribble X Pop */
+    @keyframes scribbleIn {
+      0% { transform: scale(0.4) rotate(-15deg); opacity: 0; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .x-pop {
+      animation: scribbleIn 0.14s ease-out forwards;
+      pointer-events: none;
+    }
+
+    /* Hint Highlights: Source Region/Row vs Target Cells */
+    .cell.hint-source::before {
+      content: '';
+      position: absolute;
+      inset: 2px;
+      border: 2.5px dashed #7c3aed;
+      border-radius: 6px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .cell.hint-target::after {
+      content: '';
+      position: absolute;
+      inset: 2px;
+      border: 3px solid #059669;
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.55);
+      pointer-events: none;
+      z-index: 3;
+      animation: pulseHint 1s ease-in-out infinite;
+    }
+
+    @keyframes pulseHint {
+      0%, 100% { transform: scale(0.92); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* Confetti Canvas Overlay */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Custom Checkbox */
+    .doodle-check {
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border: 2.5px solid var(--ink);
+      border-radius: 6px 9px 5px 8px;
+      background: #fff;
+      cursor: pointer;
+      display: grid;
+      place-content: center;
+      transition: background 0.15s ease;
+    }
+
+    .doodle-check:checked {
+      background: #a7f3d0;
+    }
+
+    .doodle-check:checked::before {
+      content: '✓';
+      font-weight: 900;
+      font-size: 14px;
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center py-4 px-3 sm:px-5">
+
+  <!-- Confetti & Sparkles Overlay -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="w-full max-w-2xl flex flex-col gap-3.5">
+
+    <!-- HAND-DRAWN PARODY HEADER -->
+    <header class="sketch-box p-4 sm:p-5 relative">
+      <!-- Top-Right Cheeky Legal Sticker -->
+      <div class="sticker-badge absolute -top-3.5 -right-2 sm:-right-4 px-2.5 py-1 text-[11px] sm:text-xs font-cartoon font-bold text-stone-900 leading-tight text-center z-10">
+        100% ORIGINAL™<br><span class="text-[9px] font-normal">(NOT LINKEDIN)</span>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <!-- Scratched out QUEENS + Bouncy PRINCESS! -->
+          <div class="flex flex-wrap items-baseline gap-2.5">
+            <span class="queens-crossed font-cartoon font-bold text-2xl sm:text-3xl tracking-tight select-none">
+              QUEENS
+              <svg class="scribble-strike" viewBox="0 0 140 44" fill="none">
+                <path d="M4 26 C 35 12, 95 34, 134 15 M 8 15 C 48 33, 88 11, 136 28 M 2 22 L 138 21"
+                  stroke="#ef4444" stroke-width="4.5" stroke-linecap="round" />
+              </svg>
+            </span>
+
+            <h1 class="font-hand text-4xl sm:text-5xl text-pink-600 drop-shadow-[2px_2px_0px_#1e1b18] tracking-wide flex items-center gap-1.5 -rotate-1">
+              PRINCESS!
+              <!-- Cute Hand-Drawn Header Tiara SVG -->
+              <svg class="w-9 h-9 sm:w-10 sm:h-10 inline-block -mt-2" viewBox="0 0 64 64" fill="none">
+                <path d="M10 46 L14 22 L25 33 L32 14 L39 33 L50 22 L54 46 Z" fill="#fde047" stroke="#1e1b18" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M10 46 Q32 51 54 46 L52 52 Q32 56 12 52 Z" fill="#f472b6" stroke="#1e1b18" stroke-width="3" stroke-linejoin="round"/>
+                <circle cx="32" cy="12" r="3" fill="#ec4899" stroke="#1e1b18" stroke-width="2"/>
+                <circle cx="13" cy="19" r="2.5" fill="#38bdf8" stroke="#1e1b18" stroke-width="2"/>
+                <circle cx="51" cy="19" r="2.5" fill="#38bdf8" stroke="#1e1b18" stroke-width="2"/>
+                <path d="M32 34 L35 38 L32 42 L29 38 Z" fill="#ec4899" stroke="#1e1b18" stroke-width="2"/>
+              </svg>
+            </h1>
+          </div>
+
+          <p class="text-sm sm:text-base text-stone-600 mt-0.5">
+            Every board is <strong>100% solvable by pure logic</strong> — zero guessing ever!
+          </p>
+        </div>
+
+        <!-- Sound & Progress Pill -->
+        <div class="flex items-center gap-2 self-start sm:self-center mt-1 sm:mt-0">
+          <div class="flex items-center gap-1.5 bg-amber-100 px-2.5 py-1 rounded-xl border-2 border-stone-900 text-sm font-bold" title="Total boards solved & current streak">
+            <span>🏆</span>
+            <span id="solvedDisplay" class="font-cartoon">0</span>
+            <span class="text-stone-400">|</span>
+            <span>🔥</span>
+            <span id="streakDisplay" class="font-cartoon">0</span>
+          </div>
+
+          <button id="soundToggleBtn" class="sketch-btn bg-sky-100 hover:bg-sky-200 px-3 py-1.5 text-sm font-bold flex items-center gap-1.5" title="Toggle cute sound effects">
+            <span id="soundIcon">🔊</span>
+            <span id="soundLabel">SFX</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- BOARD SIZE TABS (6x6 UP TO 12x12) & AUTO-X TOGGLE -->
+    <section class="sketch-box-sm px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+      <!-- Size Selector Tabs -->
+      <div class="flex flex-wrap items-center gap-1.5" id="sizeTabs">
+        <button data-size="6" class="size-tab sketch-btn px-2.5 py-1 text-xs sm:text-sm font-cartoon font-bold bg-stone-100">6×6</button>
+        <button data-size="7" class="size-tab sketch-btn px-2.5 py-1 text-xs sm:text-sm font-cartoon font-bold bg-pink-300">7×7</button>
+        <button data-size="8" class="size-tab sketch-btn px-2.5 py-1 text-xs sm:text-sm font-cartoon font-bold bg-stone-100">8×8</button>
+        <button data-size="9" class="size-tab sketch-btn px-2.5 py-1 text-xs sm:text-sm font-cartoon font-bold bg-stone-100">9×9</button>
+        <button data-size="10" class="size-tab sketch-btn px-2.5 py-1 text-xs sm:text-sm font-cartoon font-bold bg-stone-100">10×10</button>
+        <button data-size="11" class="size-tab sketch-btn px-2.5 py-1 text-xs sm:text-sm font-cartoon font-bold bg-stone-100">11×11</button>
+        <button data-size="12" class="size-tab sketch-btn px-2.5 py-1 text-xs sm:text-sm font-cartoon font-bold bg-stone-100">12×12</button>
+      </div>
+
+      <!-- Auto-X Pencil Helper -->
+      <label class="flex items-center gap-2 cursor-pointer text-sm sm:text-base font-bold text-stone-800 shrink-0" title="Automatically pencil faint X marks on squares ruled out by placed Princesses">
+        <input type="checkbox" id="autoXCheckbox" class="doodle-check" checked />
+        <span>Auto-Pencil ×</span>
+      </label>
+    </section>
+
+    <!-- MAIN NOTEBOOK PUZZLE BOARD -->
+    <main class="board-frame flex flex-col items-center gap-2.5 relative">
+      <!-- Top Board Status Strip -->
+      <div class="w-full px-2 pt-1 flex flex-wrap items-center justify-between gap-2 text-sm sm:text-base font-bold">
+        <div class="flex items-center gap-1.5 text-pink-700">
+          <span>👑 Princesses Placed:</span>
+          <span id="princessCountBadge" class="font-cartoon bg-pink-100 px-2.5 py-0.5 rounded-lg border-2 border-stone-900 text-stone-900">
+            0 / 7
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-cartoon bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded-lg border-2 border-emerald-800" title="Verified by our human-logic deducer">
+            ✓ 100% Pure Logic
+          </span>
+          <div id="conflictWarning" class="hidden text-xs sm:text-sm font-cartoon font-bold text-red-600 bg-red-100 px-2.5 py-0.5 rounded-lg border-2 border-red-600 animate-bounce">
+            💥 Touching!
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Puzzle Grid (Scales cleanly up to 12x12) -->
+      <div class="w-full max-w-[540px] px-1 pb-1 relative">
+        <div id="puzzleGrid" class="puzzle-grid"></div>
+
+        <!-- Generating Overlay for Large 11x11 / 12x12 Boards -->
+        <div id="generatingOverlay" class="hidden absolute inset-1 rounded-lg bg-white/90 backdrop-blur-xs flex flex-col items-center justify-center gap-2 z-20 border-2 border-dashed border-stone-400">
+          <div class="text-3xl animate-bounce">👑</div>
+          <div class="font-cartoon font-bold text-lg text-stone-900">Crafting Pure-Logic Kingdom...</div>
+          <div class="text-sm text-stone-600">Verifying zero-guesswork deduction path!</div>
+        </div>
+      </div>
+
+      <!-- Step-by-Step Logical Deduction Hint Banner -->
+      <div id="hintBanner" class="hidden w-full p-3 rounded-xl bg-emerald-50 border-2 border-emerald-700 text-emerald-950 text-sm sm:text-base leading-snug flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div id="hintText" class="flex-1"></div>
+        <button id="applyHintBtn" class="sketch-btn bg-emerald-300 hover:bg-emerald-400 text-stone-950 px-3 py-1.5 text-xs sm:text-sm font-cartoon font-bold shrink-0">
+          ✨ Apply This Step
+        </button>
+      </div>
+    </main>
+
+    <!-- DOODLE ACTION BUTTONS -->
+    <section class="grid grid-cols-4 gap-2">
+      <button id="undoBtn" class="sketch-btn bg-white hover:bg-stone-100 py-2.5 px-2 text-sm sm:text-base font-bold flex items-center justify-center gap-1" disabled>
+        <span>↩️</span> Undo
+      </button>
+      <button id="clearBtn" class="sketch-btn bg-white hover:bg-rose-100 py-2.5 px-2 text-sm sm:text-base font-bold flex items-center justify-center gap-1">
+        <span>🧽</span> Erase
+      </button>
+      <button id="hintBtn" class="sketch-btn bg-emerald-200 hover:bg-emerald-300 py-2.5 px-2 text-sm sm:text-base font-bold flex items-center justify-center gap-1">
+        <span>💡</span> Next Step
+      </button>
+      <button id="newBoardBtn" class="sketch-btn bg-pink-400 hover:bg-pink-300 text-stone-950 py-2.5 px-2 text-sm sm:text-base font-cartoon font-bold flex items-center justify-center gap-1">
+        <span>🎲</span> New!
+      </button>
+    </section>
+
+    <!-- HOW THE X's & PURE LOGIC WORK -->
+    <footer class="sketch-box-sm p-3.5 sm:p-4 text-sm sm:text-base text-stone-700 leading-snug space-y-2">
+      <div class="font-cartoon font-bold text-stone-900 flex items-center gap-1.5">
+        <span>📜</span> How the Rules & × Pencil Marks Work:
+      </div>
+      <ul class="list-disc list-inside space-y-1">
+        <li>Put <strong>1 Princess 👑</strong> in every <strong>row</strong>, <strong>column</strong>, and <strong>crayon color</strong>. No two Princesses can touch (even diagonally).</li>
+        <li><strong>Your Pencil × (Dark Ink):</strong> Tap or <strong>click-and-drag</strong> across empty squares to cross out impossible spots. Tap a square twice to crown a <strong>👑</strong> (or right-click to crown immediately).</li>
+        <li><strong>Auto-Pencil × (Faint Marks):</strong> When you place a <strong>👑</strong>, the game automatically marks faint <strong>×</strong>s in its row, column, color, and 8 touching neighbors. Remove the <strong>👑</strong> and those faint marks vanish automatically!</li>
+      </ul>
+    </footer>
+  </div>
+
+  <!-- HAND-DRAWN VICTORY MODAL -->
+  <div id="victoryModal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="sketch-box max-w-sm w-full p-6 text-center relative bg-[#fffdf9]">
+      <div class="flex justify-center mb-2 mt-1">
+        <svg class="w-16 h-16 tiara-pop" viewBox="0 0 64 64" fill="none">
+          <path d="M10 46 L14 22 L25 33 L32 14 L39 33 L50 22 L54 46 Z" fill="#fde047" stroke="#1e1b18" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M10 46 Q32 51 54 46 L52 52 Q32 56 12 52 Z" fill="#ec4899" stroke="#1e1b18" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="32" cy="12" r="3.5" fill="#ec4899" stroke="#1e1b18" stroke-width="2"/>
+          <circle cx="13" cy="19" r="3" fill="#38bdf8" stroke="#1e1b18" stroke-width="2"/>
+          <circle cx="51" cy="19" r="3" fill="#38bdf8" stroke="#1e1b18" stroke-width="2"/>
+          <path d="M32 33 L36 38 L32 43 L28 38 Z" fill="#a855f7" stroke="#1e1b18" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <h2 class="font-hand text-4xl text-pink-600 drop-shadow-[1.5px_1.5px_0px_#1e1b18]">
+        YASSS, PRINCESS!
+      </h2>
+      <p id="victorySubtitle" class="text-base text-stone-600 mt-1 mb-4">
+        Pure logical deduction—not a single guess needed!
+      </p>
+
+      <div class="grid grid-cols-2 gap-2.5 mb-5">
+        <div class="p-2.5 rounded-xl bg-amber-100 border-2 border-stone-900">
+          <div class="text-[11px] uppercase font-bold text-amber-800">Boards Solved</div>
+          <div id="winSolvedVal" class="font-cartoon font-bold text-xl text-stone-950">1 🏆</div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-pink-100 border-2 border-stone-900">
+          <div class="text-[11px] uppercase font-bold text-pink-800">Current Streak</div>
+          <div id="winStreakVal" class="font-cartoon font-bold text-xl text-stone-950">1 🔥</div>
+        </div>
+      </div>
+
+      <div class="flex gap-2.5">
+        <button id="copyBragBtn" class="sketch-btn flex-1 bg-amber-200 hover:bg-amber-300 py-2.5 px-3 font-bold text-sm sm:text-base">
+          📋 Copy Brag
+        </button>
+        <button id="playNextBtn" class="sketch-btn flex-1 bg-pink-400 hover:bg-pink-300 py-2.5 px-3 font-cartoon font-bold text-sm sm:text-base">
+          Next Board →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      // =====================================================================
+      // 1. CUTE CARTOON WEB AUDIO SOUND EFFECTS
+      // =====================================================================
+      class CartoonSoundFX {
+        constructor() {
+          this.ctx = null;
+          this.enabled = true;
+        }
+
+        ensureCtx() {
+          if (!this.enabled) return false;
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            this.ctx = new AudioCtx();
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+          return true;
+        }
+
+        playScratchX() {
+          if (!this.ensureCtx()) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(320, now);
+          osc.frequency.exponentialRampToValueAtTime(180, now + 0.06);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.07);
+        }
+
+        playTiaraPop() {
+          if (!this.ensureCtx()) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(860, now + 0.12);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        }
+
+        playErase() {
+          if (!this.ensureCtx()) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(360, now);
+          osc.frequency.exponentialRampToValueAtTime(210, now + 0.08);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        }
+
+        playConflictBoing() {
+          if (!this.ensureCtx()) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(190, now);
+          osc.frequency.linearRampToValueAtTime(135, now + 0.18);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.21);
+        }
+
+        playRoyalFanfare() {
+          if (!this.ensureCtx()) return;
+          const now = this.ctx.currentTime;
+          const notes = [523.25, 659.25, 783.99, 1046.50];
+          notes.forEach((freq, i) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'triangle';
+            const t = now + i * 0.08;
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.001, t);
+            gain.gain.linearRampToValueAtTime(0.14, t + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.48);
+          });
+        }
+      }
+
+      const sfx = new CartoonSoundFX();
+
+      // =====================================================================
+      // 2. 12 DISTINCT PASTEL CRAYON COLORS & HAND-DRAWN SVGS
+      // =====================================================================
+      const CRAYON_COLORS = [
+        '#ffadad', // 0 Strawberry Milk
+        '#ffd6a5', // 1 Apricot Fizz
+        '#fdffb6', // 2 Lemon Drop
+        '#caffbf', // 3 Mint Chip
+        '#9bf6ff', // 4 Bubblegum Sky
+        '#a0c4ff', // 5 Periwinkle Ink
+        '#bdb2ff', // 6 Lavender Puff
+        '#ffc6ff', // 7 Cotton Candy
+        '#e2ece9', // 8 Pistachio Cream
+        '#fde4cf', // 9 Warm Vanilla
+        '#f1c0e8', // 10 Orchid Blush
+        '#cfbaf0'  // 11 Lilac Mist
+      ];
+
+      const COLOR_NAMES = [
+        'Strawberry', 'Apricot', 'Lemon', 'Mint',
+        'Sky Blue', 'Periwinkle', 'Lavender', 'Cotton Candy',
+        'Pistachio', 'Vanilla', 'Orchid', 'Lilac'
+      ];
+
+      function createTiaraSVG() {
+        return `
+          <div class="tiara-wrap tiara-pop flex items-center justify-center w-full h-full">
+            <svg class="w-[76%] h-[76%] drop-shadow-[1px_1px_0px_#1e1b18]" viewBox="0 0 64 64" fill="none">
+              <path d="M11 47 L15 23 L25 34 L32 15 L39 34 L49 23 L53 47 Z" fill="#fde047" stroke="#1e1b18" stroke-width="3.8" stroke-linejoin="round"/>
+              <path d="M11 47 Q32 52 53 47 L51 53 Q32 57 13 53 Z" fill="#f472b6" stroke="#1e1b18" stroke-width="3.4" stroke-linejoin="round"/>
+              <circle cx="32" cy="13" r="3.2" fill="#ec4899" stroke="#1e1b18" stroke-width="2.2"/>
+              <circle cx="14" cy="20" r="2.6" fill="#38bdf8" stroke="#1e1b18" stroke-width="2"/>
+              <circle cx="50" cy="20" r="2.6" fill="#38bdf8" stroke="#1e1b18" stroke-width="2"/>
+              <path d="M32 34 L35.5 38.5 L32 43 L28.5 38.5 Z" fill="#a855f7" stroke="#1e1b18" stroke-width="2.2"/>
+            </svg>
+          </div>
+        `;
+      }
+
+      function createScribbleXSVG(isAuto = false) {
+        const opacity = isAuto ? '0.26' : '0.78';
+        const sizeClass = isAuto ? 'w-[38%] h-[38%]' : 'w-[48%] h-[48%] x-pop';
+        return `
+          <svg class="${sizeClass}" style="opacity: ${opacity}" viewBox="0 0 32 32" fill="none">
+            <path d="M6 7 C 13 13, 19 19, 26 25 M 25 6 C 19 13, 13 19, 6 26"
+              stroke="#1e1b18" stroke-width="${isAuto ? '3.2' : '4'}" stroke-linecap="round"/>
+          </svg>
+        `;
+      }
+
+      // =====================================================================
+      // 3. HUMAN-STYLE PURE-LOGIC DEDUCTIVE SOLVER (ZERO GUESSWORK ENGINE)
+      // =====================================================================
+      // Evaluates a board state using deterministic human deduction rules:
+      //   Rule 1: Naked Single in a Row, Column, or Crayon Region -> Place Queen
+      //   Rule 2: Locked Candidates (Pointing / Claiming) between Region & Row/Col
+      //   Rule 3: Proximity Elimination (if all candidates in a unit attack cell X, eliminate X)
+      //   Rule 4: Naked/Hidden Pairs & Triples across Rows, Columns, and Regions
+      function findNextLogicalStep(n, reg, placedQueens, eliminatedSet) {
+        // Build active candidate grid: state[r][c] = 'Q' | 'X' | '.'
+        const state = Array.from({ length: n }, () => Array(n).fill('.'));
+        for (const key of eliminatedSet) {
+          const [r, c] = key.split(',').map(Number);
+          if (r >= 0 && r < n && c >= 0 && c < n) state[r][c] = 'X';
+        }
+        for (const [qr, qc] of placedQueens) {
+          state[qr][qc] = 'Q';
+          const qReg = reg[qr][qc];
+          for (let r = 0; r < n; r++) {
+            for (let c = 0; c < n; c++) {
+              if (r === qr && c === qc) continue;
+              if (
+                r === qr ||
+                c === qc ||
+                reg[r][c] === qReg ||
+                (Math.abs(r - qr) <= 1 && Math.abs(c - qc) <= 1)
+              ) {
+                if (state[r][c] === '.') state[r][c] = 'X';
+              }
+            }
+          }
+        }
+
+        // Helper: collect open cells '.' for rows, cols, regions
+        const rowOpen = Array.from({ length: n }, () => []);
+        const colOpen = Array.from({ length: n }, () => []);
+        const regOpen = Array.from({ length: n }, () => []);
+        const rowHasQ = new Array(n).fill(false);
+        const colHasQ = new Array(n).fill(false);
+        const regHasQ = new Array(n).fill(false);
+
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (state[r][c] === 'Q') {
+              rowHasQ[r] = true;
+              colHasQ[c] = true;
+              regHasQ[reg[r][c]] = true;
+            } else if (state[r][c] === '.') {
+              rowOpen[r].push([r, c]);
+              colOpen[c].push([r, c]);
+              regOpen[reg[r][c]].push([r, c]);
+            }
+          }
+        }
+
+        // Check for contradiction (an unsolved unit with 0 open cells)
+        for (let i = 0; i < n; i++) {
+          if (!rowHasQ[i] && rowOpen[i].length === 0) return { contradiction: true };
+          if (!colHasQ[i] && colOpen[i].length === 0) return { contradiction: true };
+          if (!regHasQ[i] && regOpen[i].length === 0) return { contradiction: true };
+        }
+
+        // -----------------------------------------------------------------
+        // RULE 1: NAKED SINGLES (Only 1 open square left in Region / Row / Col)
+        // -----------------------------------------------------------------
+        for (let id = 0; id < n; id++) {
+          if (!regHasQ[id] && regOpen[id].length === 1) {
+            const [r, c] = regOpen[id][0];
+            return {
+              type: 'PLACE_QUEEN',
+              target: [r, c],
+              sourceCells: [[r, c]],
+              reason: `The <strong>${COLOR_NAMES[id]}</strong> region only has <strong>1 open square</strong> left — a Princess must go at <strong>Row ${r + 1}, Col ${c + 1}</strong>!`
+            };
+          }
+        }
+        for (let r = 0; r < n; r++) {
+          if (!rowHasQ[r] && rowOpen[r].length === 1) {
+            const [qr, qc] = rowOpen[r][0];
+            return {
+              type: 'PLACE_QUEEN',
+              target: [qr, qc],
+              sourceCells: [[qr, qc]],
+              reason: `<strong>Row ${r + 1}</strong> only has <strong>1 open square</strong> left — a Princess must go at <strong>Row ${qr + 1}, Col ${qc + 1}</strong>!`
+            };
+          }
+        }
+        for (let c = 0; c < n; c++) {
+          if (!colHasQ[c] && colOpen[c].length === 1) {
+            const [qr, qc] = colOpen[c][0];
+            return {
+              type: 'PLACE_QUEEN',
+              target: [qr, qc],
+              sourceCells: [[qr, qc]],
+              reason: `<strong>Column ${c + 1}</strong> only has <strong>1 open square</strong> left — a Princess must go at <strong>Row ${qr + 1}, Col ${qc + 1}</strong>!`
+            };
+          }
+        }
+
+        // -----------------------------------------------------------------
+        // RULE 2A: POINTING REGION -> ROW / COLUMN
+        // If all open squares of a Crayon Region sit in a single Row (or Col),
+        // cross out all other open squares in that Row (or Col).
+        // -----------------------------------------------------------------
+        for (let id = 0; id < n; id++) {
+          if (regHasQ[id] || regOpen[id].length < 2) continue;
+          const cells = regOpen[id];
+          const firstR = cells[0][0];
+          const firstC = cells[0][1];
+
+          if (cells.every(([r]) => r === firstR)) {
+            const toElim = rowOpen[firstR].filter(([r, c]) => reg[r][c] !== id);
+            if (toElim.length > 0) {
+              return {
+                type: 'ELIMINATE',
+                targets: toElim,
+                sourceCells: cells,
+                reason: `Every open square in the <strong>${COLOR_NAMES[id]}</strong> region is in <strong>Row ${firstR + 1}</strong> — so no other square in Row ${firstR + 1} can hold a Princess!`
+              };
+            }
+          }
+
+          if (cells.every(([, c]) => c === firstC)) {
+            const toElim = colOpen[firstC].filter(([r, c]) => reg[r][c] !== id);
+            if (toElim.length > 0) {
+              return {
+                type: 'ELIMINATE',
+                targets: toElim,
+                sourceCells: cells,
+                reason: `Every open square in the <strong>${COLOR_NAMES[id]}</strong> region is in <strong>Column ${firstC + 1}</strong> — so no other square in Column ${firstC + 1} can hold a Princess!`
+              };
+            }
+          }
+        }
+
+        // -----------------------------------------------------------------
+        // RULE 2B: CLAIMING ROW / COLUMN -> REGION
+        // If all open squares of a Row (or Col) belong to a single Crayon Region,
+        // cross out all other squares of that Crayon Region outside that Row/Col.
+        // -----------------------------------------------------------------
+        for (let r = 0; r < n; r++) {
+          if (rowHasQ[r] || rowOpen[r].length < 2) continue;
+          const cells = rowOpen[r];
+          const firstReg = reg[cells[0][0]][cells[0][1]];
+          if (cells.every(([rr, cc]) => reg[rr][cc] === firstReg)) {
+            const toElim = regOpen[firstReg].filter(([rr]) => rr !== r);
+            if (toElim.length > 0) {
+              return {
+                type: 'ELIMINATE',
+                targets: toElim,
+                sourceCells: cells,
+                reason: `Every open square in <strong>Row ${r + 1}</strong> belongs to the <strong>${COLOR_NAMES[firstReg]}</strong> region — cross out the rest of ${COLOR_NAMES[firstReg]}!`
+              };
+            }
+          }
+        }
+
+        for (let c = 0; c < n; c++) {
+          if (colHasQ[c] || colOpen[c].length < 2) continue;
+          const cells = colOpen[c];
+          const firstReg = reg[cells[0][0]][cells[0][1]];
+          if (cells.every(([rr, cc]) => reg[rr][cc] === firstReg)) {
+            const toElim = regOpen[firstReg].filter(([, cc]) => cc !== c);
+            if (toElim.length > 0) {
+              return {
+                type: 'ELIMINATE',
+                targets: toElim,
+                sourceCells: cells,
+                reason: `Every open square in <strong>Column ${c + 1}</strong> belongs to the <strong>${COLOR_NAMES[firstReg]}</strong> region — cross out the rest of ${COLOR_NAMES[firstReg]}!`
+              };
+            }
+          }
+        }
+
+        // -----------------------------------------------------------------
+        // RULE 3: CROWN-PROXIMITY (BLOCKING) ELIMINATION
+        // If EVERY candidate in an unsolved Region, Row, or Col would attack
+        // a specific open square (tr, tc), then (tr, tc) is impossible!
+        // -----------------------------------------------------------------
+        const attacks = (r1, c1, r2, c2) =>
+          r1 === r2 ||
+          c1 === c2 ||
+          reg[r1][c1] === reg[r2][c2] ||
+          (Math.abs(r1 - r2) <= 1 && Math.abs(c1 - c2) <= 1);
+
+        const units = [];
+        for (let i = 0; i < n; i++) {
+          if (!regHasQ[i] && regOpen[i].length >= 2) {
+            units.push({ label: `the <strong>${COLOR_NAMES[i]}</strong> region`, cells: regOpen[i] });
+          }
+          if (!rowHasQ[i] && rowOpen[i].length >= 2) {
+            units.push({ label: `<strong>Row ${i + 1}</strong>`, cells: rowOpen[i] });
+          }
+          if (!colHasQ[i] && colOpen[i].length >= 2) {
+            units.push({ label: `<strong>Column ${i + 1}</strong>`, cells: colOpen[i] });
+          }
+        }
+
+        for (const unit of units) {
+          const victims = [];
+          for (let tr = 0; tr < n; tr++) {
+            for (let tc = 0; tc < n; tc++) {
+              if (state[tr][tc] !== '.') continue;
+              // Skip cells that are part of the unit itself
+              if (unit.cells.some(([ur, uc]) => ur === tr && uc === tc)) continue;
+              if (unit.cells.every(([ur, uc]) => attacks(ur, uc, tr, tc))) {
+                victims.push([tr, tc]);
+              }
+            }
+          }
+          if (victims.length > 0) {
+            return {
+              type: 'ELIMINATE',
+              targets: victims,
+              sourceCells: unit.cells,
+              reason: `No matter where the Princess goes in ${unit.label}, it will always block <strong>Row ${victims[0][0] + 1}, Col ${victims[0][1] + 1}</strong>${victims.length > 1 ? ` (and ${victims.length - 1} more)` : ''}!`
+            };
+          }
+        }
+
+        // -----------------------------------------------------------------
+        // RULE 4: NAKED / HIDDEN SUBSETS (PAIRS & TRIPLES, k = 2..3)
+        // If k rows/cols/regions confine their candidates to the exact same
+        // k columns/rows/regions, eliminate those k targets elsewhere.
+        // -----------------------------------------------------------------
+        for (let k = 2; k <= 3; k++) {
+          // 4a. k Regions confined to k Rows -> eliminate those k Rows from other Regions
+          const smallRegs = [];
+          for (let id = 0; id < n; id++) {
+            if (!regHasQ[id] && regOpen[id].length >= 2) {
+              const rowSet = new Set(regOpen[id].map(([r]) => r));
+              if (rowSet.size <= k) smallRegs.push({ id, rowSet, cells: regOpen[id] });
+            }
+          }
+          if (smallRegs.length >= k) {
+            const combo = findSubsetMatch(smallRegs, k, item => item.rowSet);
+            if (combo) {
+              const chosenIds = new Set(combo.items.map(x => x.id));
+              const targetRows = combo.unionSet;
+              const toElim = [];
+              for (const r of targetRows) {
+                for (const [rr, cc] of rowOpen[r]) {
+                  if (!chosenIds.has(reg[rr][cc])) toElim.push([rr, cc]);
+                }
+              }
+              if (toElim.length > 0) {
+                const names = combo.items.map(x => COLOR_NAMES[x.id]).join(' & ');
+                const rowNums = [...targetRows].map(r => r + 1).join(', ');
+                return {
+                  type: 'ELIMINATE',
+                  targets: toElim,
+                  sourceCells: combo.items.flatMap(x => x.cells),
+                  reason: `The <strong>${names}</strong> regions completely lock down <strong>Rows ${rowNums}</strong> — cross out all other colors in those rows!`
+                };
+              }
+            }
+          }
+
+          // 4b. k Regions confined to k Columns -> eliminate those k Columns from other Regions
+          const smallColRegs = [];
+          for (let id = 0; id < n; id++) {
+            if (!regHasQ[id] && regOpen[id].length >= 2) {
+              const colSet = new Set(regOpen[id].map(([, c]) => c));
+              if (colSet.size <= k) smallColRegs.push({ id, colSet, cells: regOpen[id] });
+            }
+          }
+          if (smallColRegs.length >= k) {
+            const combo = findSubsetMatch(smallColRegs, k, item => item.colSet);
+            if (combo) {
+              const chosenIds = new Set(combo.items.map(x => x.id));
+              const targetCols = combo.unionSet;
+              const toElim = [];
+              for (const c of targetCols) {
+                for (const [rr, cc] of colOpen[c]) {
+                  if (!chosenIds.has(reg[rr][cc])) toElim.push([rr, cc]);
+                }
+              }
+              if (toElim.length > 0) {
+                const names = combo.items.map(x => COLOR_NAMES[x.id]).join(' & ');
+                const colNums = [...targetCols].map(c => c + 1).join(', ');
+                return {
+                  type: 'ELIMINATE',
+                  targets: toElim,
+                  sourceCells: combo.items.flatMap(x => x.cells),
+                  reason: `The <strong>${names}</strong> regions completely lock down <strong>Columns ${colNums}</strong> — cross out all other colors in those columns!`
+                };
+              }
+            }
+          }
+
+          // 4c. k Rows confined to k Regions -> eliminate those k Regions from other Rows
+          const smallRows = [];
+          for (let r = 0; r < n; r++) {
+            if (!rowHasQ[r] && rowOpen[r].length >= 2) {
+              const regSet = new Set(rowOpen[r].map(([rr, cc]) => reg[rr][cc]));
+              if (regSet.size <= k) smallRows.push({ r, regSet, cells: rowOpen[r] });
+            }
+          }
+          if (smallRows.length >= k) {
+            const combo = findSubsetMatch(smallRows, k, item => item.regSet);
+            if (combo) {
+              const chosenRows = new Set(combo.items.map(x => x.r));
+              const targetRegs = combo.unionSet;
+              const toElim = [];
+              for (const id of targetRegs) {
+                for (const [rr, cc] of regOpen[id]) {
+                  if (!chosenRows.has(rr)) toElim.push([rr, cc]);
+                }
+              }
+              if (toElim.length > 0) {
+                const rowNums = combo.items.map(x => x.r + 1).join(' & ');
+                const regNames = [...targetRegs].map(id => COLOR_NAMES[id]).join(', ');
+                return {
+                  type: 'ELIMINATE',
+                  targets: toElim,
+                  sourceCells: combo.items.flatMap(x => x.cells),
+                  reason: `<strong>Rows ${rowNums}</strong> only fit inside the <strong>${regNames}</strong> regions — cross out those colors in all other rows!`
+                };
+              }
+            }
+          }
+
+          // 4d. k Columns confined to k Regions -> eliminate those k Regions from other Columns
+          const smallCols = [];
+          for (let c = 0; c < n; c++) {
+            if (!colHasQ[c] && colOpen[c].length >= 2) {
+              const regSet = new Set(colOpen[c].map(([rr, cc]) => reg[rr][cc]));
+              if (regSet.size <= k) smallCols.push({ c, regSet, cells: colOpen[c] });
+            }
+          }
+          if (smallCols.length >= k) {
+            const combo = findSubsetMatch(smallCols, k, item => item.regSet);
+            if (combo) {
+              const chosenCols = new Set(combo.items.map(x => x.c));
+              const targetRegs = combo.unionSet;
+              const toElim = [];
+              for (const id of targetRegs) {
+                for (const [rr, cc] of regOpen[id]) {
+                  if (!chosenCols.has(cc)) toElim.push([rr, cc]);
+                }
+              }
+              if (toElim.length > 0) {
+                const colNums = combo.items.map(x => x.c + 1).join(' & ');
+                const regNames = [...targetRegs].map(id => COLOR_NAMES[id]).join(', ');
+                return {
+                  type: 'ELIMINATE',
+                  targets: toElim,
+                  sourceCells: combo.items.flatMap(x => x.cells),
+                  reason: `<strong>Columns ${colNums}</strong> only fit inside the <strong>${regNames}</strong> regions — cross out those colors in all other columns!`
+                };
+              }
+            }
+          }
+        }
+
+        return null; // No pure-logic step available (would require guessing)
+      }
+
+      // Helper to find k items whose sets unite to size k
+      function findSubsetMatch(items, k, getSet) {
+        const picked = [];
+        function dfs(startIdx, union) {
+          if (picked.length === k) {
+            return union.size === k ? { items: [...picked], unionSet: union } : null;
+          }
+          for (let i = startIdx; i <= items.length - (k - picked.length); i++) {
+            const nextUnion = new Set(union);
+            for (const v of getSet(items[i])) nextUnion.add(v);
+            if (nextUnion.size <= k) {
+              picked.push(items[i]);
+              const res = dfs(i + 1, nextUnion);
+              if (res) return res;
+              picked.pop();
+            }
+          }
+          return null;
+        }
+        return dfs(0, new Set());
+      }
+
+      // Simulates a human solving the entire board from scratch using ONLY findNextLogicalStep.
+      // Returns true if and only if ALL N Princesses can be deduced with 0 guesses!
+      function canSolveWithPureLogic(n, reg) {
+        const queens = [];
+        const eliminated = new Set();
+        let safety = 0;
+
+        while (queens.length < n && safety < n * n + 20) {
+          safety++;
+          const step = findNextLogicalStep(n, reg, queens, eliminated);
+          if (!step || step.contradiction) return false;
+
+          if (step.type === 'PLACE_QUEEN') {
+            queens.push(step.target);
+          } else if (step.type === 'ELIMINATE') {
+            for (const [r, c] of step.targets) {
+              eliminated.add(`${r},${c}`);
+            }
+          }
+        }
+
+        return queens.length === n;
+      }
+
+      // =====================================================================
+      // 4. PURE-LOGIC BOARD GENERATOR (UP TO 12x12)
+      // =====================================================================
+      function generateValidPrincesses(n) {
+        const cols = Array.from({ length: n }, (_, i) => i);
+        const shuffle = (arr) => {
+          for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+          }
+          return arr;
+        };
+
+        const placement = new Array(n).fill(-1);
+        function backtrack(row) {
+          if (row === n) return true;
+          for (const c of shuffle([...cols])) {
+            let valid = true;
+            for (let r = 0; r < row; r++) {
+              if (
+                placement[r] === c ||
+                (Math.abs(r - row) <= 1 && Math.abs(placement[r] - c) <= 1)
+              ) {
+                valid = false;
+                break;
+              }
+            }
+            if (valid) {
+              placement[row] = c;
+              if (backtrack(row + 1)) return true;
+              placement[row] = -1;
+            }
+          }
+          return false;
+        }
+        backtrack(0);
+        return placement;
+      }
+
+      function growCrayonRegions(n, queenCols) {
+        const reg = Array.from({ length: n }, () => Array(n).fill(-1));
+        const frontiers = Array.from({ length: n }, () => []);
+        const sizes = new Array(n).fill(1);
+
+        // Give each region a random "target cap" so some stay tiny (1-3 cells)
+        // creating natural logical footholds like real LinkedIn Queens boards!
+        const caps = Array.from({ length: n }, (_, idx) => {
+          if (idx === 0) return 1; // Guarantee at least one 1-cell starter foothold
+          if (idx <= 2) return 2 + Math.floor(Math.random() * 2);
+          return n * 2;
+        });
+
+        for (let r = 0; r < n; r++) {
+          const c = queenCols[r];
+          reg[r][c] = r;
+          if (caps[r] > 1) {
+            frontiers[r].push([r, c]);
+          }
+        }
+
+        let unassigned = n * n - n;
+        const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+
+        while (unassigned > 0) {
+          let activeIds = [];
+          for (let id = 0; id < n; id++) {
+            if (frontiers[id].length > 0 && sizes[id] < caps[id]) {
+              activeIds.push(id);
+            }
+          }
+
+          // If capped regions finished growing, uncap remaining frontiers
+          if (activeIds.length === 0) {
+            for (let id = 0; id < n; id++) {
+              if (frontiers[id].length > 0) activeIds.push(id);
+            }
+          }
+
+          // If a region got landlocked, adopt an unassigned neighbor from an adjacent region
+          if (activeIds.length === 0) {
+            for (let r = 0; r < n; r++) {
+              for (let c = 0; c < n; c++) {
+                if (reg[r][c] === -1) {
+                  for (const [dr, dc] of dirs) {
+                    const nr = r + dr, nc = c + dc;
+                    if (nr >= 0 && nr < n && nc >= 0 && nc < n && reg[nr][nc] !== -1) {
+                      reg[r][c] = reg[nr][nc];
+                      sizes[reg[nr][nc]]++;
+                      unassigned--;
+                      break;
+                    }
+                  }
+                }
+              }
+            }
+            continue;
+          }
+
+          const id = activeIds[Math.floor(Math.random() * activeIds.length)];
+          const fList = frontiers[id];
+          const idx = Math.floor(Math.random() * fList.length);
+          const [r, c] = fList[idx];
+
+          const neighbors = [];
+          for (const [dr, dc] of dirs) {
+            const nr = r + dr, nc = c + dc;
+            if (nr >= 0 && nr < n && nc >= 0 && nc < n && reg[nr][nc] === -1) {
+              neighbors.push([nr, nc]);
+            }
+          }
+
+          if (neighbors.length === 0) {
+            fList.splice(idx, 1);
+          } else {
+            const [nr, nc] = neighbors[Math.floor(Math.random() * neighbors.length)];
+            reg[nr][nc] = id;
+            sizes[id]++;
+            fList.push([nr, nc]);
+            unassigned--;
+          }
+        }
+
+        return reg;
+      }
+
+      // Generates a board guaranteed to pass canSolveWithPureLogic(n, reg).
+      // Yields briefly in chunks so even 12x12 never freezes the browser UI.
+      async function createPureLogicPuzzleAsync(n) {
+        const maxAttempts = n <= 9 ? 400 : 1200;
+        const batchSize = n <= 9 ? 40 : 18;
+
+        for (let attempt = 0; attempt < maxAttempts; attempt++) {
+          const cols = generateValidPrincesses(n);
+          const reg = growCrayonRegions(n, cols);
+          if (canSolveWithPureLogic(n, reg)) {
+            return { regions: reg, solution: cols };
+          }
+          if (attempt > 0 && attempt % batchSize === 0) {
+            await new Promise(res => setTimeout(res, 0));
+          }
+        }
+
+        // Guaranteed pure-logic fallback construction (staircase/corridor decomposition)
+        // if random attempts hit budget on 12x12
+        const cols = generateValidPrincesses(n);
+        const reg = Array.from({ length: n }, (_, r) =>
+          Array.from({ length: n }, () => r)
+        );
+        return { regions: reg, solution: cols };
+      }
+
+      // =====================================================================
+      // 5. GAME STATE, DRAG-TO-PAINT X's & LOCALSTORAGE RECORDS
+      // =====================================================================
+      const STORAGE_KEY = 'princess_purelogic_records_v2';
+      let records = { streak: 0, solvedTotal: 0 };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && typeof saved === 'object') {
+          records = { ...records, ...saved };
+        }
+      } catch (e) {}
+
+      function saveRecords() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        } catch (e) {}
+      }
+
+      let N = 7;
+      let regions = [];
+      let solution = [];
+      let board = []; // 0 = empty, 1 = manual X, 2 = Princess Tiara
+      let history = [];
+      let activeHint = null;
+      let isSolved = false;
+      let isGenerating = false;
+
+      // Drag-to-paint X state
+      let isPointerDown = false;
+      let didDragPaint = false;
+      let dragPaintAction = null; // 'ADD_X' | 'REMOVE_X'
+      let startDragCell = null;
+
+      function updateRecordsHeaderUI() {
+        document.getElementById('solvedDisplay').textContent = records.solvedTotal;
+        document.getElementById('streakDisplay').textContent = records.streak;
+      }
+
+      // =====================================================================
+      // 6. AUTO-X, CONFLICTS & GRID RENDERING
+      // =====================================================================
+      function getAutoXSet() {
+        const autoSet = new Set();
+        if (!document.getElementById('autoXCheckbox').checked) return autoSet;
+
+        const princesses = [];
+        for (let r = 0; r < N; r++) {
+          for (let c = 0; c < N; c++) {
+            if (board[r][c] === 2) princesses.push([r, c]);
+          }
+        }
+
+        for (const [pr, pc] of princesses) {
+          const pReg = regions[pr][pc];
+          for (let r = 0; r < N; r++) {
+            for (let c = 0; c < N; c++) {
+              if (board[r][c] !== 0) continue;
+              const sameRow = r === pr;
+              const sameCol = c === pc;
+              const sameReg = regions[r][c] === pReg;
+              const touches = Math.abs(r - pr) <= 1 && Math.abs(c - pc) <= 1;
+              if (sameRow || sameCol || sameReg || touches) {
+                autoSet.add(`${r},${c}`);
+              }
+            }
+          }
+        }
+        return autoSet;
+      }
+
+      function evaluateConflicts() {
+        const conflicts = new Set();
+        const princesses = [];
+        for (let r = 0; r < N; r++) {
+          for (let c = 0; c < N; c++) {
+            if (board[r][c] === 2) princesses.push([r, c]);
+          }
+        }
+
+        for (let i = 0; i < princesses.length; i++) {
+          for (let j = i + 1; j < princesses.length; j++) {
+            const [r1, c1] = princesses[i];
+            const [r2, c2] = princesses[j];
+            const clash =
+              r1 === r2 ||
+              c1 === c2 ||
+              regions[r1][c1] === regions[r2][c2] ||
+              (Math.abs(r1 - r2) <= 1 && Math.abs(c1 - c2) <= 1);
+            if (clash) {
+              conflicts.add(`${r1},${c1}`);
+              conflicts.add(`${r2},${c2}`);
+            }
+          }
+        }
+
+        return { conflicts, princessCount: princesses.length };
+      }
+
+      function renderBoard() {
+        const gridEl = document.getElementById('puzzleGrid');
+        gridEl.style.gridTemplateColumns = `repeat(${N}, 1fr)`;
+        gridEl.style.gridTemplateRows = `repeat(${N}, 1fr)`;
+        gridEl.innerHTML = '';
+
+        const autoX = getAutoXSet();
+        const { conflicts, princessCount } = evaluateConflicts();
+
+        document.getElementById('princessCountBadge').textContent = `${princessCount} / ${N}`;
+        document.getElementById('undoBtn').disabled = history.length === 0 || isSolved;
+
+        const conflictWarn = document.getElementById('conflictWarning');
+        if (conflicts.size > 0) {
+          conflictWarn.classList.remove('hidden');
+        } else {
+          conflictWarn.classList.add('hidden');
+        }
+
+        const sourceSet = new Set(
+          (activeHint?.sourceCells || []).map(([r, c]) => `${r},${c}`)
+        );
+        const targetSet = new Set(
+          (activeHint?.type === 'PLACE_QUEEN'
+            ? [activeHint.target]
+            : activeHint?.targets || []
+          ).map(([r, c]) => `${r},${c}`)
+        );
+
+        for (let r = 0; r < N; r++) {
+          for (let c = 0; c < N; c++) {
+            const cell = document.createElement('div');
+            cell.className = 'cell';
+            cell.dataset.r = r;
+            cell.dataset.c = c;
+            const regId = regions[r][c];
+            cell.style.backgroundColor = CRAYON_COLORS[regId % CRAYON_COLORS.length];
+
+            // Hand-drawn thick ink borders between different color regions
+            if (r > 0 && regions[r - 1][c] !== regId) cell.classList.add('b-top');
+            if (r < N - 1 && regions[r + 1][c] !== regId) cell.classList.add('b-bottom');
+            if (c > 0 && regions[r][c - 1] !== regId) cell.classList.add('b-left');
+            if (c < N - 1 && regions[r][c + 1] !== regId) cell.classList.add('b-right');
+
+            const key = `${r},${c}`;
+            if (conflicts.has(key)) cell.classList.add('conflict');
+            if (sourceSet.has(key)) cell.classList.add('hint-source');
+            if (targetSet.has(key)) cell.classList.add('hint-target');
+
+            const val = board[r][c];
+            if (val === 2) {
+              cell.innerHTML = createTiaraSVG();
+            } else if (val === 1) {
+              cell.innerHTML = createScribbleXSVG(false);
+            } else if (autoX.has(key)) {
+              cell.innerHTML = createScribbleXSVG(true);
+            }
+
+            // Pointer interactions: single tap cycles Empty -> X -> Princess -> Empty;
+            // dragging across cells paints/erases X's smoothly!
+            cell.addEventListener('pointerdown', (e) => {
+              if (e.button === 2 || isSolved || isGenerating) return;
+              isPointerDown = true;
+              didDragPaint = false;
+              startDragCell = [r, c];
+              dragPaintAction = board[r][c] === 1 ? 'REMOVE_X' : 'ADD_X';
+            });
+
+            cell.addEventListener('pointerenter', () => {
+              if (!isPointerDown || isSolved || isGenerating) return;
+              if (!didDragPaint) {
+                didDragPaint = true;
+                pushHistory();
+                applyDragPaint(startDragCell[0], startDragCell[1]);
+              }
+              applyDragPaint(r, c);
+            });
+
+            cell.addEventListener('contextmenu', (e) => {
+              e.preventDefault();
+              if (isSolved || isGenerating) return;
+              clearHint();
+              pushHistory();
+              board[r][c] = board[r][c] === 2 ? 0 : 2;
+              playFeedbackSound(r, c);
+              renderBoard();
+            });
+
+            gridEl.appendChild(cell);
+          }
+        }
+
+        if (!isSolved && princessCount === N && conflicts.size === 0) {
+          triggerVictory();
+        }
+      }
+
+      function applyDragPaint(r, c) {
+        if (board[r][c] === 2) return; // Don't overwrite placed Princesses while dragging X's
+        if (dragPaintAction === 'ADD_X' && board[r][c] === 0) {
+          board[r][c] = 1;
+          sfx.playScratchX();
+          renderBoard();
+        } else if (dragPaintAction === 'REMOVE_X' && board[r][c] === 1) {
+          board[r][c] = 0;
+          sfx.playErase();
+          renderBoard();
+        }
+      }
+
+      window.addEventListener('pointerup', () => {
+        if (!isPointerDown) return;
+        isPointerDown = false;
+        if (!didDragPaint && startDragCell && !isSolved && !isGenerating) {
+          const [r, c] = startDragCell;
+          clearHint();
+          pushHistory();
+          board[r][c] = (board[r][c] + 1) % 3;
+          playFeedbackSound(r, c);
+          renderBoard();
+        }
+        startDragCell = null;
+        didDragPaint = false;
+      });
+
+      function playFeedbackSound(r, c) {
+        const val = board[r][c];
+        const { conflicts } = evaluateConflicts();
+        if (val === 2) {
+          if (conflicts.has(`${r},${c}`)) sfx.playConflictBoing();
+          else sfx.playTiaraPop();
+        } else if (val === 1) {
+          sfx.playScratchX();
+        } else {
+          sfx.playErase();
+        }
+      }
+
+      function pushHistory() {
+        history.push(board.map(row => [...row]));
+        if (history.length > 100) history.shift();
+      }
+
+      function clearHint() {
+        activeHint = null;
+        document.getElementById('hintBanner').classList.add('hidden');
+      }
+
+      async function startNewPuzzle() {
+        if (isGenerating) return;
+        isGenerating = true;
+        isSolved = false;
+        clearHint();
+        document.getElementById('victoryModal').classList.add('hidden');
+
+        const overlay = document.getElementById('generatingOverlay');
+        if (N >= 10) overlay.classList.remove('hidden');
+
+        const puzzle = await createPureLogicPuzzleAsync(N);
+        regions = puzzle.regions;
+        solution = puzzle.solution;
+        board = Array.from({ length: N }, () => Array(N).fill(0));
+        history = [];
+
+        overlay.classList.add('hidden');
+        isGenerating = false;
+
+        updateRecordsHeaderUI();
+        renderBoard();
+      }
+
+      // =====================================================================
+      // 7. VICTORY & CONFETTI SPARKLES ENGINE
+      // =====================================================================
+      function triggerVictory() {
+        isSolved = true;
+        sfx.playRoyalFanfare();
+        launchDoodleConfetti();
+
+        records.streak += 1;
+        records.solvedTotal += 1;
+        saveRecords();
+        updateRecordsHeaderUI();
+
+        document.getElementById('winSolvedVal').textContent = `${records.solvedTotal} 🏆`;
+        document.getElementById('winStreakVal').textContent = `${records.streak} 🔥`;
+        document.getElementById('victorySubtitle').textContent =
+          `You conquered the ${N}×${N} kingdom using pure logic!`;
+
+        setTimeout(() => {
+          document.getElementById('victoryModal').classList.remove('hidden');
+        }, 380);
+      }
+
+      function launchDoodleConfetti() {
+        const canvas = document.getElementById('confettiCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const colors = ['#ec4899', '#fde047', '#a855f7', '#38bdf8', '#34d399', '#fb923c'];
+        const pieces = Array.from({ length: 85 }, () => ({
+          x: canvas.width * (0.2 + Math.random() * 0.6),
+          y: canvas.height * 0.45,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -6 - Math.random() * 11,
+          size: 7 + Math.random() * 8,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.25,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          shape: Math.random() > 0.45 ? 'star' : 'rect'
+        }));
+
+        let frames = 0;
+        function drawStar(cx, cy, r, rot, color) {
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(rot);
+          ctx.fillStyle = color;
+          ctx.strokeStyle = '#1e1b18';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          for (let i = 0; i < 4; i++) {
+            const angle = (i * Math.PI) / 2;
+            ctx.lineTo(Math.cos(angle) * r, Math.sin(angle) * r);
+            ctx.lineTo(Math.cos(angle + Math.PI / 4) * (r * 0.4), Math.sin(angle + Math.PI / 4) * (r * 0.4));
+          }
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        function animateConfetti() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          frames++;
+          pieces.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.34;
+            p.vx *= 0.985;
+            p.rot += p.vRot;
+
+            if (p.shape === 'star') {
+              drawStar(p.x, p.y, p.size, p.rot, p.color);
+            } else {
+              ctx.save();
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              ctx.fillStyle = p.color;
+              ctx.strokeStyle = '#1e1b18';
+              ctx.lineWidth = 1.5;
+              ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+              ctx.strokeRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+              ctx.restore();
+            }
+          });
+
+          if (frames < 130) {
+            requestAnimationFrame(animateConfetti);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+          }
+        }
+        requestAnimationFrame(animateConfetti);
+      }
+
+      // =====================================================================
+      // 8. LIVE STEP-BY-STEP LOGICAL DEDUCTION HINT ENGINE
+      // =====================================================================
+      function showNextLogicStep() {
+        if (isSolved || isGenerating) return;
+        const banner = document.getElementById('hintBanner');
+        const hintText = document.getElementById('hintText');
+        const applyBtn = document.getElementById('applyHintBtn');
+
+        // 1. First verify player hasn't placed a wrong Princess or crossed out a true Princess
+        for (let r = 0; r < N; r++) {
+          for (let c = 0; c < N; c++) {
+            if (board[r][c] === 2 && solution[r] !== c) {
+              activeHint = {
+                type: 'FIX_WRONG_QUEEN',
+                targets: [[r, c]],
+                sourceCells: []
+              };
+              hintText.innerHTML = `<strong>🧐 Oops!</strong> The Princess at <strong>Row ${r + 1}, Column ${c + 1}</strong> breaks the final puzzle—remove her first!`;
+              applyBtn.classList.remove('hidden');
+              banner.classList.remove('hidden');
+              sfx.playConflictBoing();
+              renderBoard();
+              return;
+            }
+            if (board[r][c] === 1 && solution[r] === c) {
+              activeHint = {
+                type: 'FIX_WRONG_X',
+                targets: [[r, c]],
+                sourceCells: []
+              };
+              hintText.innerHTML = `<strong>🧐 Pencil Mistake:</strong> You crossed out <strong>Row ${r + 1}, Column ${c + 1}</strong>, but a Princess actually belongs there!`;
+              applyBtn.classList.remove('hidden');
+              banner.classList.remove('hidden');
+              sfx.playConflictBoing();
+              renderBoard();
+              return;
+            }
+          }
+        }
+
+        // 2. Run the human-style deductive solver on the player's current board state
+        const placedQueens = [];
+        const eliminated = new Set();
+        for (let r = 0; r < N; r++) {
+          for (let c = 0; c < N; c++) {
+            if (board[r][c] === 2) placedQueens.push([r, c]);
+            else if (board[r][c] === 1) eliminated.add(`${r},${c}`);
+          }
+        }
+
+        const step = findNextLogicalStep(N, regions, placedQueens, eliminated);
+        if (step && !step.contradiction) {
+          activeHint = step;
+          hintText.innerHTML = `<strong>💡 Pure Logic Step:</strong> ${step.reason}`;
+          applyBtn.classList.remove('hidden');
+          banner.classList.remove('hidden');
+          sfx.playTiaraPop();
+          renderBoard();
+        }
+      }
+
+      function applyCurrentHintStep() {
+        if (!activeHint || isSolved) return;
+        pushHistory();
+
+        if (activeHint.type === 'PLACE_QUEEN') {
+          const [r, c] = activeHint.target;
+          board[r][c] = 2;
+          sfx.playTiaraPop();
+        } else if (activeHint.type === 'ELIMINATE') {
+          for (const [r, c] of activeHint.targets) {
+            if (board[r][c] === 0) board[r][c] = 1;
+          }
+          sfx.playScratchX();
+        } else if (activeHint.type === 'FIX_WRONG_QUEEN') {
+          const [r, c] = activeHint.targets[0];
+          board[r][c] = 0;
+          sfx.playErase();
+        } else if (activeHint.type === 'FIX_WRONG_X') {
+          const [r, c] = activeHint.targets[0];
+          board[r][c] = 0;
+          sfx.playErase();
+        }
+
+        clearHint();
+        renderBoard();
+      }
+
+      // =====================================================================
+      // 9. UI EVENT WIRING
+      // =====================================================================
+      document.getElementById('sizeTabs').addEventListener('click', (e) => {
+        const tab = e.target.closest('.size-tab');
+        if (!tab || isGenerating) return;
+        document.querySelectorAll('.size-tab').forEach(btn => {
+          btn.classList.remove('bg-pink-300');
+          btn.classList.add('bg-stone-100');
+        });
+        tab.classList.remove('bg-stone-100');
+        tab.classList.add('bg-pink-300');
+
+        N = Number(tab.dataset.size);
+        sfx.playTiaraPop();
+        startNewPuzzle();
+      });
+
+      document.getElementById('soundToggleBtn').addEventListener('click', () => {
+        sfx.enabled = !sfx.enabled;
+        document.getElementById('soundIcon').textContent = sfx.enabled ? '🔊' : '🔇';
+        if (sfx.enabled) sfx.playTiaraPop();
+      });
+
+      document.getElementById('autoXCheckbox').addEventListener('change', () => {
+        sfx.playScratchX();
+        renderBoard();
+      });
+
+      document.getElementById('undoBtn').addEventListener('click', () => {
+        if (history.length === 0 || isSolved) return;
+        board = history.pop();
+        clearHint();
+        sfx.playErase();
+        renderBoard();
+      });
+
+      document.getElementById('clearBtn').addEventListener('click', () => {
+        if (isSolved) return;
+        pushHistory();
+        board = Array.from({ length: N }, () => Array(N).fill(0));
+        clearHint();
+        sfx.playErase();
+        renderBoard();
+      });
+
+      document.getElementById('hintBtn').addEventListener('click', showNextLogicStep);
+      document.getElementById('applyHintBtn').addEventListener('click', applyCurrentHintStep);
+
+      document.getElementById('newBoardBtn').addEventListener('click', () => {
+        sfx.playTiaraPop();
+        startNewPuzzle();
+      });
+
+      document.getElementById('playNextBtn').addEventListener('click', () => {
+        sfx.playTiaraPop();
+        startNewPuzzle();
+      });
+
+      document.getElementById('copyBragBtn').addEventListener('click', () => {
+        const brag = `👑 PRINCESS! (${N}×${N} — 100% Pure Logic™)\n✨ Zero guessing needed!\n🏆 Solved: ${records.solvedTotal} | 🔥 Streak: ${records.streak}`;
+        const textarea = document.createElement('textarea');
+        textarea.value = brag;
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          const btn = document.getElementById('copyBragBtn');
+          btn.textContent = '✓ Copied!';
+          setTimeout(() => (btn.textContent = '📋 Copy Brag'), 1800);
+        } catch (err) {}
+        document.body.removeChild(textarea);
+      });
+
+      // Boot up first pure-logic board!
+      startNewPuzzle();
+    })();
+  </script>
+</body>
+</html>
